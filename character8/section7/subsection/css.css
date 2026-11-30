@@ -1,0 +1,30 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.demo-header{
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+.demo-header nav{
+   float: right;
+
+}
+.demo-footer{
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 0.75rem;
+    text-align: center;
+    padding: 8px 16px;
+}
+.demo-body{
+   max-height: 120px;
+}
+.demo-sidebar{
+    width: 26%;
+    background: #faf5f9;
+    padding: 0.8rem;
+    border-right: 1px solid #e2e8e8 ;
+    color: #475569;
+}
