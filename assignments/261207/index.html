@@ -1,10 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户登录</title>
+    <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
+    <main class="login-box">
+        <h1 class="login-title">登录界面</h1>
+        <form id="loginForm" class="login-form" action="#" method="post">
+            <div class="form-row">
+                <label for="username">姓名：</label>
+                <input type="text" id="username" name="username" placeholder="请输入用户名" autocomplete="username" required>
+            </div>
+            <div class="form-row">
+                <label for="password">密码：</label>
+                <input type="password" id="password" name="password" placeholder="请输入密码" autocomplete="current-password" required>
+            </div>
+            <div class="form-options">
+                <label class="remember-label">
+                    <input type="checkbox" id="remember" name="remember">
+                    <span>记住我</span>
+                </label>
+                <button type="button" id="forgotBtn" class="forgot-btn">忘记密码?</button>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="login-btn">登录</button>
+                <a href="register.html" class="register-link">注册</a>
+            </div>
+            <p id="loginMessage" class="form-message" aria-live="polite"></p>
+        </form>
+    </main>
 
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const forgotBtn = document.getElementById('forgotBtn');
+        const loginMessage = document.getElementById('loginMessage');
+
+        loginForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            if (!username || !password) {
+                loginMessage.textContent = '请输入完整的用户名和密码。';
+                loginMessage.className = 'form-message error';
+                return;
+            }
+            loginMessage.textContent = '欢迎回来，' + username + '！登录成功。';
+            loginMessage.className = 'form-message success';
+        });
+
+        forgotBtn.addEventListener('click', function () {
+            loginMessage.textContent = '请联系管理员或通过注册邮箱重置密码。';
+            loginMessage.className = 'form-message info';
+        });
+    </script>
 </body>
 </html>

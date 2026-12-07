@@ -1,0 +1,235 @@
+/* 全局重置与背景设置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    color: #333333;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #87c7e8 url("../reference/zhuce.jpeg") no-repeat center center fixed;
+    background-size: cover;
+    padding: 28px 16px;
+}
+
+/* 注册主卡片：白色内容区 + 浅灰厚边框 */
+.register-card {
+    width: 880px;
+    max-width: 100%;
+    min-height: 500px;
+    background-color: #ffffff;
+    border: 8px solid #eeeeee;
+    box-shadow: 0 12px 32px rgba(24, 72, 114, 0.16);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 26px 28px 30px;
+    gap: 16px;
+}
+
+/* 左侧标题区 */
+.rg-left {
+    width: 185px;
+    flex-shrink: 0;
+    padding-top: 6px;
+}
+
+.rg-title-cn {
+    font-size: 20px;
+    font-weight: 500;
+    color: #f4be17;
+    margin-bottom: 10px;
+}
+
+.rg-title-en {
+    font-size: 18px;
+    color: #a6a6a6;
+    letter-spacing: 0.5px;
+}
+
+/* 中间表单区 */
+.rg-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+}
+
+.rg-table {
+    border-collapse: separate;
+    border-spacing: 0 12px;
+}
+
+.td-left {
+    width: 86px;
+    text-align: right;
+    padding-right: 18px;
+    font-size: 14px;
+    color: #444444;
+    white-space: nowrap;
+}
+
+.td-right {
+    width: 270px;
+}
+
+.text-input {
+    width: 260px;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 14px;
+    color: #333333;
+    border: 1px solid #c5c5c5;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.text-input::placeholder {
+    color: #aaaaaa;
+}
+
+.text-input:focus {
+    border-color: #f4be17;
+    box-shadow: 0 0 0 2px rgba(244, 190, 23, 0.22);
+}
+
+/* 性别单选 */
+.gender-group {
+    font-size: 14px;
+    color: #333333;
+    height: 34px;
+    line-height: 34px;
+}
+
+.gender-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 22px;
+    cursor: pointer;
+}
+
+.gender-group input[type="radio"] {
+    accent-color: #2196f3;
+    cursor: pointer;
+}
+
+/* 验证码组合行 */
+.captcha-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.captcha-input {
+    width: 132px;
+}
+
+.captcha-img {
+    height: 36px;
+    width: auto;
+    display: block;
+    border-radius: 4px;
+    user-select: none;
+}
+
+/* 注册提交按钮 */
+.submit-row {
+    padding-top: 8px;
+}
+
+.submit-btn {
+    width: 150px;
+    height: 40px;
+    background-color: #ffd026;
+    border: 1px solid #f0be12;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: #333333;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.submit-btn:hover {
+    background-color: #f5c314;
+    box-shadow: 0 4px 10px rgba(240, 190, 18, 0.32);
+}
+
+.submit-btn:active {
+    transform: translateY(1px);
+}
+
+/* 右侧登录引导区 */
+.rg-right {
+    width: 165px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-top: 6px;
+    font-size: 14px;
+    color: #555555;
+}
+
+.rg-right a {
+    color: #ea728c;
+    text-decoration: none;
+    margin-left: 2px;
+    transition: color 0.2s ease;
+}
+
+.rg-right a:hover {
+    color: #d44d6b;
+    text-decoration: underline;
+}
+
+/* 提示信息 */
+.form-message {
+    min-height: 20px;
+    margin-top: 6px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.form-message.error {
+    color: #c62828;
+}
+
+.form-message.success {
+    color: #1b6e35;
+}
+
+/* 窄屏适配 */
+@media (max-width: 760px) {
+    .register-card {
+        flex-direction: column;
+        align-items: center;
+        padding: 24px 20px;
+    }
+
+    .rg-left,
+    .rg-right {
+        width: 100%;
+        text-align: center;
+    }
+
+    .text-input {
+        width: 220px;
+    }
+
+    .captcha-input {
+        width: 120px;
+    }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新用户注册</title>
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+    <main class="register-card">
+        <aside class="rg-left">
+            <p class="rg-title-cn">新用户注册</p>
+            <p class="rg-title-en">USER REGISTER</p>
+        </aside>
+
+        <section class="rg-center">
+            <form id="registerForm" action="#" method="post">
+                <table class="rg-table">
+                    <tr>
+                        <td class="td-left"><label for="reg-username">用户名</label></td>
+                        <td class="td-right">
+                            <input type="text" id="reg-username" name="username" class="text-input" placeholder="请输入用户名" autocomplete="username" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="td-left"><label for="reg-password">密码</label></td>
+                        <td class="td-right">
+                            <input type="password" id="reg-password" name="password" class="text-input" placeholder="请输入密码" autocomplete="new-password" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="td-left"><label for="reg-email">Email</label></td>
+                        <td class="td-right">
+                            <input type="email" id="reg-email" name="email" class="text-input" placeholder="请输入邮箱" autocomplete="email" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="td-left"><label for="reg-name">姓名</label></td>
+                        <td class="td-right">
+                            <input type="text" id="reg-name" name="name" class="text-input" placeholder="请输入姓名" autocomplete="name" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="td-left"><label for="reg-phone">手机号</label></td>
+                        <td class="td-right">
+                            <input type="tel" id="reg-phone" name="phone" class="text-input" placeholder="请输入手机号" pattern="1[3-9]\d{9}" title="请输入有效的11位中国大陆手机号" autocomplete="tel" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="td-left">性别</td>
+                        <td class="td-right gender-group">
+                            <label><input type="radio" name="gender" value="male" checked> 男</label>
+                            <label><input type="radio" name="gender" value="female"> 女</label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="td-left"><label for="reg-birthday">出生日期</label></td>
+                        <td class="td-right">
+                            <input type="date" id="reg-birthday" name="birthday" class="text-input">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="td-left"><label for="reg-captcha">验证码</label></td>
+                        <td class="td-right captcha-row">
+                            <input type="text" id="reg-captcha" name="captcha" class="text-input captcha-input" placeholder="请输入验证码" maxlength="6" required>
+                            <img src="reference/ma.jpg" alt="验证码 5374" class="captcha-img">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="td-left"></td>
+                        <td class="td-right submit-row">
+                            <button type="submit" class="submit-btn">注册</button>
+                        </td>
+                    </tr>
+                </table>
+                <p id="registerMessage" class="form-message" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <aside class="rg-right">
+            <p>已有账号？<a href="index.html">立即登录</a></p>
+        </aside>
+    </main>
+
+    <script>
+        const registerForm = document.getElementById('registerForm');
+        const registerMessage = document.getElementById('registerMessage');
+
+        registerForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            const username = document.getElementById('reg-username').value.trim();
+            const captcha = document.getElementById('reg-captcha').value.trim();
+
+            if (captcha !== '5374') {
+                registerMessage.textContent = '验证码错误，请输入图片中的 5374。';
+                registerMessage.className = 'form-message error';
+                return;
+            }
+
+            registerMessage.textContent = '注册成功，欢迎加入 ' + username + '！点击右上角“立即登录”前往登录。';
+            registerMessage.className = 'form-message success';
+        });
+    </script>
+</body>
+</html>
