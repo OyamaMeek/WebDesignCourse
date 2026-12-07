@@ -19,12 +19,46 @@
     padding: 8px 16px;
 }
 .demo-body{
-   max-height: 120px;
+   max-height: 200px;
 }
-.demo-sidebar{
+.demo-sidebar,.demo-main{
+    display: inline-block;
     width: 26%;
     background: #faf5f9;
     padding: 0.8rem;
     border-right: 1px solid #e2e8e8 ;
     color: #475569;
+}
+.demo-sidebar p{
+    font-size: 0.75rem;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color:#1e293b;
+}
+.demo-sidebar ul{
+    list-style: none;
+    font-size:0.75rem;
+}
+.demo-sidebar ul li{
+    color:#64748b;
+    padding: 3px 0;
+
+}
+.demo-main{
+    width: 74%;
+    padding: 12px 14px;
+    font-size: 0.8rem;
+    color:#334155 ;
+
+}
+.demo-main h4{
+    font-size: 0.9rem;
+    margin-bottom: 6rem;
+    color: #0f172a;
+}
+.demo-main p{
+    font-size: 0.75rem;
+    height: 32px;
+    line-height: 1.5;
+
 }
