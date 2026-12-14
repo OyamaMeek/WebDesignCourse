@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>用户登录</title>
+</head>
+<!--饮用css-->
+<link rel="stylesheet" href="css/login.css">
+<body>
+<!--页面的主体内容-->
+<main class="login-box">
+    <h1 class="login-title">登录界面</h1>
+    <form id="loginForm" class="login-form" action="#" method="post">
+        <div class="form-row">
+            <label for="username">姓名：</label>
+            <input type="text" id="username" name="username" placeholder="请输入用户名" autocomplete="username" required>
+        </div>
+        <div class="form-row">
+            <label for="password">密码：</label>
+            <input type="password" id="password" name="password" placeholder="请输入密码" autocomplete="current-password" required>
+        </div>
+        <div class="form-options">
+            <label class="remember-label">
+                <input type="checkbox" id="remember" name="remember">
+                <span>记住我</span>
+            </label>
+            <button type="button" id="forgotBtn" class="forgot-btn">忘记密码?</button>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="login-btn">登录</button>
+            <a href="register.html" class="register-link">注册</a>
+        </div>
+        <p id="loginMessage" class="form-message" aria-live="polite"></p>
+    </form>
+</main>
+</body>
+</html>

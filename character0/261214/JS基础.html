@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第10章 JavaScript程序基础 · 交互教学</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", Helvetica, Arial, sans-serif;
+      background: #0f172a;
+      overflow: hidden;
+      color: #1e293b;
+    }
+    #deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      padding: 3vh 5vw 6vh;
+      background: linear-gradient(135deg, #f8fafc 0%, #e8eef7 100%);
+      animation: fadeIn 0.35s ease;
+      overflow-y: auto;
+    }
+    .slide.active { display: flex; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide.cover {
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+      color: #fff;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide.cover h1 { font-size: 3.2rem; margin-bottom: 0.6rem; letter-spacing: 3px; }
+    .slide.cover p { font-size: 1.3rem; opacity: 0.92; }
+    .slide.section {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .slide.section h2 { font-size: 2.6rem; letter-spacing: 4px; border: none; color: #fff; padding: 0; }
+    .slide h2 {
+      font-size: 1.8rem;
+      color: #0f172a;
+      margin-bottom: 0.7rem;
+      border-left: 8px solid #6366f1;
+      padding-left: 16px;
+      flex-shrink: 0;
+    }
+    .slide h3 {
+      font-size: 1.2rem;
+      color: #4338ca;
+      margin: 10px 0 4px;
+    }
+    .slide ul { list-style: none; }
+    .slide ul li {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      padding-left: 24px;
+      position: relative;
+      margin-bottom: 2px;
+    }
+    .slide ul li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #6366f1;
+      font-weight: bold;
+    }
+    .slide p { font-size: 1.05rem; line-height: 1.7; margin: 4px 0; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 6px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    code {
+      background: #e0e7ff;
+      color: #4338ca;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.95em;
+    }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .card h3 { color: #4338ca; margin-bottom: 4px; font-size: 1.08rem; }
+    .card p, .card li { font-size: 0.98rem; line-height: 1.6; }
+    .card ul li { font-size: 0.98rem; margin-bottom: 1px; }
+    .footer-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 44px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 0.95rem;
+      z-index: 100;
+      backdrop-filter: blur(6px);
+    }
+    .progress {
+      position: fixed;
+      top: 0; left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0ea5e9, #6366f1);
+      width: 0%;
+      z-index: 200;
+      transition: width 0.3s ease;
+    }
+    .nav-btns button {
+      background: #6366f1;
+      border: none;
+      color: #fff;
+      padding: 6px 17px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 9px;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .nav-btns button:hover { background: #4f46e5; }
+    .nav-btns button:disabled { background: #475569; cursor: not-allowed; }
+    .interactive-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+      margin: 8px 0;
+    }
+    .interactive-box button {
+      background: #6366f1;
+      border: none;
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      margin: 4px 4px 4px 0;
+      transition: 0.2s;
+    }
+    .interactive-box button:hover { background: #4f46e5; }
+    .interactive-box input {
+      padding: 5px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      margin: 4px 4px 4px 0;
+    }
+    .output-box {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-family: Consolas, monospace;
+      font-size: 0.95rem;
+      border-left: 4px solid #6366f1;
+      min-height: 2.5rem;
+    }
+    .highlight { background: #fef9c3; padding: 2px 6px; border-radius: 4px; }
+    @media (max-width: 768px) {
+      .slide { padding: 3vh 5vw 7vh; }
+      .slide h2 { font-size: 1.4rem; }
+      .slide ul li, .slide p { font-size: 0.95rem; }
+      .slide.cover h1 { font-size: 2rem; }
+      .grid2, .grid3 { grid-template-columns: 1fr; }
+      pre { font-size: 0.82rem; padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div id="deck">
+
+  <!-- ========== 封面 ========== -->
+  <section class="slide cover active">
+    <h1>JavaScript 程序基础</h1>
+    <p>第10章 · 交互式教学</p>
+    <p style="font-size:1.05rem;margin-top:1rem;opacity:0.8;">清华大学出版社 · 网页设计与开发</p>
+  </section>
+
+  <!-- ========== 主要内容 ========== -->
+  <section class="slide">
+    <h2>本章导航</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>📌 核心概念</h3>
+        <ul>
+          <li>JavaScript 能做什么</li>
+          <li>脚本的放置与运行</li>
+          <li>标识符、变量与数据类型</li>
+          <li>运算符与表达式</li>
+          <li>流程控制（分支、循环）</li>
+          <li>函数与事件响应</li>
+          <li>DOM 操作与页面交互</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🎯 学习目标</h3>
+        <ul>
+          <li>掌握在网页中使用客户端脚本</li>
+          <li>熟悉基本语法与核心对象</li>
+          <li>能对页面事件进行响应编程</li>
+          <li>利用 JavaScript 完成文档交互</li>
+          <li>了解常见特效与调试技术</li>
+        </ul>
+      </div>
+    </div>
+    <div class="interactive-box" style="margin-top:14px;">
+      <p>💡 本课件包含多个可交互示例，点击按钮即可运行 JavaScript 代码，观察页面变化。</p>
+    </div>
+  </section>
+
+  <!-- ========== 10.1 JavaScript 起步 ========== -->
+  <section class="slide section">
+    <h2>10.1 JavaScript 起步</h2>
+    <p style="margin-top:12px;font-size:1.05rem;opacity:0.85;">作用、执行方式与脚本放置</p>
+  </section>
+
+  <!-- 能做什么 -->
+  <section class="slide">
+    <h2>JavaScript 可以做什么</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3>📄 动态内容</h3>
+        <p>将可变的文本动态放入 HTML 页面。</p>
+        <pre>document.write("&lt;h1&gt;"+name+"&lt;/h1&gt;")</pre>
+      </div>
+      <div class="card">
+        <h3>⚡ 事件响应</h3>
+        <p>页面载入完成或用户单击时调用程序。</p>
+        <pre>onclick="show()"</pre>
+      </div>
+      <div class="card">
+        <h3>✏️ 读写元素</h3>
+        <p>读取及改变页面内元素的内容。</p>
+        <pre>element.innerHTML = "新内容"</pre>
+      </div>
+      <div class="card">
+        <h3>✅ 验证数据</h3>
+        <p>提交到服务器前验证用户输入。</p>
+        <pre>if (name == "") alert("请输入")</pre>
+      </div>
+      <div class="card">
+        <h3>🍪 Cookie</h3>
+        <p>存储和取回访问者计算机中的信息。</p>
+        <pre>document.cookie = "user=Tom"</pre>
+      </div>
+      <div class="card">
+        <h3>🌐 Ajax</h3>
+        <p>与服务器直接通信，无刷新修改页面。</p>
+        <pre>fetch("data.json")</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第一个程序 & 脚本语法 -->
+  <section class="slide">
+    <h2>第一个 JavaScript 程序 &amp; 基本语法</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>程序示例</h3>
+        <pre>&lt;html&gt;
+&lt;title&gt;这是我的第一个 JavaScript 程序&lt;/title&gt;
+&lt;body&gt;
+&lt;script type="text/javascript"&gt;
+  document.write("欢迎进入 JavaScript 学习之旅!");
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+      </div>
+      <div class="card">
+        <h3>语法说明</h3>
+        <ul>
+          <li><code>&lt;script&gt;</code> 是脚本标记，界定程序开始与结束</li>
+          <li>使用 <code>type="text/javascript"</code> 声明脚本类型</li>
+          <li>脚本位置决定装载时机：放在 <code>head</code> 中会在页面载入前装载</li>
+          <li>放在 <code>body</code> 中的非函数脚本会立即执行，输出成为页面内容</li>
+        </ul>
+      </div>
+    </div>
+    <div class="interactive-box" style="margin-top:10px;">
+      <p>👇 点击按钮，在页面中动态插入一段欢迎语：</p>
+      <button id="welcomeBtn">运行 document.write 效果</button>
+      <div class="output-box" id="welcomeOutput">等待执行...</div>
+    </div>
+  </section>
+
+  <!-- 脚本放置位置 -->
+  <section class="slide">
+    <h2>脚本的放置位置</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>HEAD 部分</h3>
+        <p>页面载入时同时载入代码，通常用于定义事件处理函数。</p>
+        <pre>&lt;head&gt;
+  &lt;script&gt;
+    function show() {
+      alert("欢迎!");
+    }
+  &lt;/script&gt;
+&lt;/head&gt;
+&lt;body onload="show()"&gt;</pre>
+      </div>
+      <div class="card">
+        <h3>BODY 部分</h3>
+        <p>页面载入时立即执行，输出直接成为页面内容。</p>
+        <pre>&lt;body&gt;
+  &lt;script&gt;
+    document.write("内容");
+  &lt;/script&gt;
+&lt;/body&gt;</pre>
+      </div>
+      <div class="card">
+        <h3>事件处理代码</h3>
+        <p>直接写在事件属性中，适合简单逻辑。</p>
+        <pre>&lt;body onload='alert("欢迎!")'&gt;</pre>
+      </div>
+      <div class="card">
+        <h3>外部脚本文件</h3>
+        <p>复用、共享，便于维护。</p>
+        <pre>&lt;script src="xxx.js"&gt;&lt;/script&gt;</pre>
+      </div>
+    </div>
+    <div class="interactive-box" style="margin-top:10px;">
+      <p>👇 点击按钮演示事件响应（弹窗）：</p>
+      <button id="eventBtn">触发 onclick 事件</button>
+    </div>
+  </section>
+
+  <!-- ========== 10.2 JavaScript 程序基础 ========== -->
+  <section class="slide section">
+    <h2>10.2 JavaScript 程序基础</h2>
+    <p style="margin-top:12px;font-size:1.05rem;opacity:0.85;">标识符、变量、数据类型与表达式</p>
+  </section>
+
+  <!-- 标识符与变量 -->
+  <section class="slide">
+    <h2>标识符与变量</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>标识符命名规则</h3>
+        <ul>
+          <li>必须以字母或下划线开头</li>
+          <li>由字母、数字、下划线组成，不能有空格或制表符</li>
+          <li>不能使用 JavaScript 关键字与保留字</li>
+          <li>不能使用内部单词（Infinity、NaN、undefined）</li>
+          <li>大小写敏感（x 与 X 不同）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>变量声明与赋值</h3>
+        <pre>var area = 0;
+area = 3.14 * radius * radius;
+
+var account;
+var name = "张华";
+var status = true;
+var a, b, c;</pre>
+        <p style="font-size:0.95rem;">变量是保存变化值的容器，使用 <code>var</code> 声明，可同时声明多个。</p>
+      </div>
+    </div>
+    <div class="interactive-box" style="margin-top:10px;">
+      <p>👇 体验变量声明与赋值：</p>
+      <label>输入名字：</label>
+      <input type="text" id="nameInput" value="张华" placeholder="输入名字">
+      <button id="varBtn">声明变量并显示</button>
+      <div class="output-box" id="varOutput">等待执行...</div>
+    </div>
+  </section>
+
+  <!-- 数据类型 -->
+  <section class="slide">
+    <h2>JavaScript 数据类型</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>String 字符串</h3>
+        <p>用单引号或双引号说明，每个字符有特定位置（从 0 开始）。</p>
+        <pre>var s = "HELLO!";
+// 长度 6，位置 0~5</pre>
+        <div style="display:flex; gap:4px; margin:8px 0;">
+          <span class="highlight">H(0)</span><span class="highlight">E(1)</span><span class="highlight">L(2)</span><span class="highlight">L(3)</span><span class="highlight">O(4)</span><span class="highlight">!(5)</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Number 数值</h3>
+        <ul>
+          <li>整数：正数、0、负数</li>
+          <li>浮点数：包含小数点或指数（2e3 = 2000）</li>
+          <li>八进制：以 0 开头，如 070 = 56</li>
+          <li>十六进制：以 0x 开头，如 0x1f = 31</li>
+          <li><code>Infinity</code> 无穷大；<code>NaN</code> 非数</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Boolean 布尔</h3>
+        <p>只有 <code>true</code> 和 <code>false</code>，不能用作 1 和 0。</p>
+        <pre>var isReady = true;</pre>
+      </div>
+      <div class="card">
+        <h3>undefined / null / object</h3>
+        <ul>
+          <li><code>undefined</code>：变量声明但未赋值</li>
+          <li><code>null</code>：没有任何值，什么也不表示</li>
+          <li><code>object</code>：对象类型（后续深入）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="interactive-box" style="margin-top:10px;">
+      <p>👇 检测数据类型：</p>
+      <button id="typeBtn">检测 "123" 与 123 的类型</button>
+      <div class="output-box" id="typeOutput">等待执行...</div>
+    </div>
+  </section>
+
+  <!-- 运算符与表达式 -->
+  <section class="slide">
+    <h2>运算符与表达式</h2>
+    <div class="grid3">
+      <div class="card">
+        <h3>算术运算符</h3>
+        <p>+  -  *  /  %  ++  --</p>
+      </div>
+      <div class="card">
+        <h3>比较运算符</h3>
+        <p>==  ===  !=  !==  &gt;  &lt;  &gt;=  &lt;=</p>
+      </div>
+      <div class="card">
+        <h3>逻辑运算符</h3>
+        <p>&amp;&amp;  ||  !</p>
+      </div>
+      <div class="card">
+        <h3>赋值运算符</h3>
+        <p>=  +=  -=  *=  /=  %=</p>
+      </div>
+      <div class="card">
+        <h3>字符串连接</h3>
+        <p>使用 <code>+</code> 连接字符串</p>
+        <pre>"Hello" + " " + "World"</pre>
+      </div>
+      <div class="card">
+        <h3>条件运算符</h3>
+        <p><code>条件 ? 值1 : 值2</code></p>
+      </div>
+    </div>
+    <div class="interactive-box" style="margin-top:10px;">
+      <p>👇 计算两个数字的和、差、积、商：</p>
+      <input type="number" id="num1" value="10" style="width:80px;">
+      <input type="number" id="num2" value="3" style="width:80px;">
+      <button id="calcBtn">计算</button>
+      <div class="output-box" id="calcOutput">等待计算...</div>
+    </div>
+  </section>
+
+  <!-- 流程控制 -->
+  <section class="slide">
+    <h2>流程控制：分支与循环</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>if...else 分支</h3>
+        <pre>if (score >= 60) {
+  result = "及格";
+} else {
+  result = "不及格";
+}</pre>
+        <div style="margin-top:8px;">
+          <label>输入分数：</label>
+          <input type="number" id="scoreInput" value="75" style="width:80px;">
+          <button id="scoreBtn">判断</button>
+          <div class="output-box" id="scoreOutput" style="margin-top:6px;">等待判断...</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>for 循环</h3>
+        <pre>for (var i = 0; i &lt; 5; i++) {
+  document.write(i + " ");
+}</pre>
+        <div style="margin-top:8px;">
+          <button id="loopBtn">运行循环输出 0~4</button>
+          <div class="output-box" id="loopOutput" style="margin-top:6px;">等待执行...</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px;">
+      <h3>while 与 switch</h3>
+      <p><code>while</code> 在条件为真时循环执行；<code>switch</code> 根据表达式值匹配分支。它们是流程控制的重要组成部分。</p>
+    </div>
+  </section>
+
+  <!-- 函数与事件 -->
+  <section class="slide">
+    <h2>函数与事件响应</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>定义函数</h3>
+        <pre>function showMessage(name) {
+  alert("你好, " + name);
+  return true;
+}</pre>
+        <p style="font-size:0.95rem;">使用 <code>function</code> 关键字定义，可通过事件或代码调用。</p>
+        <button id="funcBtn" style="margin-top:8px;">调用函数（弹窗）</button>
+      </div>
+      <div class="card">
+        <h3>事件绑定示例</h3>
+        <pre>&lt;button onclick="showMessage('小明')"&gt;
+  点击
+&lt;/button&gt;</pre>
+        <p style="font-size:0.95rem;">常见事件：<code>onclick</code>、<code>onload</code>、<code>onmouseover</code>、<code>onchange</code> 等。</p>
+        <button id="eventDemoBtn" style="margin-top:8px;">模拟 onclick 事件</button>
+        <div class="output-box" id="eventOutput" style="margin-top:6px;">等待事件...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOM 操作与交互 -->
+  <section class="slide">
+    <h2>DOM 操作与页面交互</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>读取与修改元素内容</h3>
+        <pre>var elem = document.getElementById("demo");
+elem.innerHTML = "新内容";
+elem.style.color = "red";</pre>
+        <p style="font-size:0.95rem;">通过 <code>getElementById</code> 获取元素，修改 <code>innerHTML</code>、<code>style</code> 等属性。</p>
+      </div>
+      <div class="card">
+        <h3>交互示例</h3>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div>
+            <input type="text" id="demoInput" value="Hello" style="width:120px;">
+            <button id="updateTextBtn">更新下方内容</button>
+          </div>
+          <div id="demoTarget" class="output-box" style="background:#e0e7ff; color:#1e293b;">这里会显示输入的文字</div>
+          <div>
+            <button id="colorBtn">随机改变背景色</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="interactive-box" style="margin-top:10px;">
+      <p>👇 添加列表项（模拟 DOM 创建节点）：</p>
+      <input type="text" id="itemInput" placeholder="输入新条目" style="width:160px;">
+      <button id="addItemBtn">添加</button>
+      <button id="clearListBtn">清空</button>
+      <ul id="itemList" style="margin-top:8px; list-style:disc; padding-left:24px;"></ul>
+    </div>
+  </section>
+
+  <!-- 综合调试与特效 -->
+  <section class="slide">
+    <h2>常见特效与调试技术</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>简单特效示例</h3>
+        <ul>
+          <li>图片轮换（onclick 切换 src）</li>
+          <li>文字滚动（marquee 或 JS 定时器）</li>
+          <li>表单验证（提交前检查输入）</li>
+          <li>弹出广告窗口（window.open）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>调试技术</h3>
+        <ul>
+          <li>使用浏览器开发者工具（F12）</li>
+          <li><code>console.log()</code> 输出调试信息</li>
+          <li><code>alert()</code> 或 <code>debugger</code> 断点</li>
+          <li>检查语法错误与逻辑错误</li>
+        </ul>
+      </div>
+    </div>
+    <div class="interactive-box" style="margin-top:12px;">
+      <p>👇 控制台调试演示：</p>
+      <button id="consoleBtn">在控制台输出调试信息</button>
+      <p style="font-size:0.9rem; color:#64748b; margin-top:6px;">按 F12 打开开发者工具 → Console 查看输出。</p>
+      <div class="output-box" id="consoleOutput" style="margin-top:6px;">（点击按钮后，控制台会打印内容）</div>
+    </div>
+  </section>
+
+  <!-- 总结页 -->
+  <section class="slide">
+    <h2>本章总结</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>✅ 核心知识点</h3>
+        <ul>
+          <li>JavaScript 用于向页面添加交互行为</li>
+          <li>脚本可放在 head、body、事件属性或外部文件</li>
+          <li>标识符命名规则与变量声明（var）</li>
+          <li>六种数据类型：String、Number、Boolean、undefined、null、object</li>
+          <li>运算符与表达式、分支与循环</li>
+          <li>函数定义与事件响应</li>
+          <li>DOM 操作（获取元素、修改内容与样式）</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🎯 实践建议</h3>
+        <ul>
+          <li>多动手编写小例子，验证语法</li>
+          <li>善用浏览器控制台调试</li>
+          <li>理解事件驱动编程模型</li>
+          <li>尝试将 JavaScript 与表单验证结合</li>
+          <li>注意代码放置位置对执行时机的影响</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:16px;text-align:center;font-size:1.1rem;color:#4338ca;font-weight:bold;">掌握 JavaScript 基础，让网页真正“动”起来！</p>
+  </section>
+
+  <!-- 结束页 -->
+  <section class="slide cover">
+    <h1>谢谢！</h1>
+    <p style="font-size:1.15rem;margin-top:1rem;opacity:0.85;">第10章 · JavaScript 程序基础</p>
+    <p style="font-size:0.95rem;margin-top:0.4rem;opacity:0.7;">清华大学出版社 · 网页设计与开发</p>
+  </section>
+
+</div>
+
+<div class="footer-bar">
+  <div>
+    <span id="pageInfo">1 / 1</span>
+  </div>
+  <div class="nav-btns">
+    <button id="prevBtn" onclick="prevSlide()">上一页</button>
+    <button id="nextBtn" onclick="nextSlide()">下一页</button>
+  </div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function showSlide(index) {
+    slides.forEach((s, i) => s.classList.toggle('active', i === index));
+    document.getElementById('pageInfo').textContent = (index + 1) + ' / ' + slides.length;
+    document.getElementById('progress').style.width = ((index + 1) / slides.length * 100) + '%';
+    document.getElementById('prevBtn').disabled = index === 0;
+    document.getElementById('nextBtn').disabled = index === slides.length - 1;
+    const activeSlide = document.querySelector('.slide.active');
+    if (activeSlide) activeSlide.scrollTop = 0;
+  }
+
+  function nextSlide() {
+    if (current < slides.length - 1) { current++; showSlide(current); }
+  }
+  function prevSlide() {
+    if (current > 0) { current--; showSlide(current); }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    if (e.key === 'Home') { e.preventDefault(); current = 0; showSlide(current); }
+    if (e.key === 'End') { e.preventDefault(); current = slides.length - 1; showSlide(current); }
+  });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (diff < -50) nextSlide();
+    if (diff > 50) prevSlide();
+  });
+
+  // ==================== 交互功能 ====================
+
+  // 1. document.write 欢迎
+  document.getElementById('welcomeBtn').addEventListener('click', function() {
+    const name = "JavaScript 学习者";
+    const output = document.getElementById('welcomeOutput');
+    output.innerHTML = '<h1 style="color:#4338ca;">' + name + '，欢迎进入 JavaScript 学习之旅！</h1>';
+  });
+
+  // 2. 事件响应
+  document.getElementById('eventBtn').addEventListener('click', function() {
+    alert("欢迎进入 JavaScript 学习之旅！\n（这是 onload/onclick 事件演示）");
+  });
+
+  // 3. 变量声明与赋值
+  document.getElementById('varBtn').addEventListener('click', function() {
+    var name = document.getElementById('nameInput').value || "匿名";
+    var greeting = "你好, " + name + "！变量 name 已声明并赋值。";
+    document.getElementById('varOutput').innerHTML = greeting;
+  });
+
+  // 4. 类型检测
+  document.getElementById('typeBtn').addEventListener('click', function() {
+    var str = "123";
+    var num = 123;
+    var out = `"123" 的类型: ${typeof str}<br>123 的类型: ${typeof num}`;
+    document.getElementById('typeOutput').innerHTML = out;
+  });
+
+  // 5. 计算器
+  document.getElementById('calcBtn').addEventListener('click', function() {
+    var a = parseFloat(document.getElementById('num1').value);
+    var b = parseFloat(document.getElementById('num2').value);
+    if (isNaN(a) || isNaN(b)) {
+      document.getElementById('calcOutput').textContent = "请输入有效数字";
+      return;
+    }
+    var res = `
+      ${a} + ${b} = ${a + b}<br>
+      ${a} - ${b} = ${a - b}<br>
+      ${a} × ${b} = ${a * b}<br>
+      ${a} ÷ ${b} = ${b !== 0 ? (a / b).toFixed(2) : '除数不能为0'}<br>
+      ${a} % ${b} = ${b !== 0 ? a % b : '—'}
+    `;
+    document.getElementById('calcOutput').innerHTML = res;
+  });
+
+  // 6. 分数判断
+  document.getElementById('scoreBtn').addEventListener('click', function() {
+    var score = parseInt(document.getElementById('scoreInput').value);
+    if (isNaN(score)) { document.getElementById('scoreOutput').textContent = "请输入数字"; return; }
+    var result = (score >= 60) ? "及格 ✓" : "不及格 ✗";
+    document.getElementById('scoreOutput').innerHTML = `分数 ${score} → <strong>${result}</strong>`;
+  });
+
+  // 7. 循环
+  document.getElementById('loopBtn').addEventListener('click', function() {
+    var out = "";
+    for (var i = 0; i < 5; i++) {
+      out += i + " ";
+    }
+    document.getElementById('loopOutput').textContent = "循环输出: " + out.trim();
+  });
+
+  // 8. 函数调用
+  document.getElementById('funcBtn').addEventListener('click', function() {
+    showMessage("小明");
+  });
+  function showMessage(name) {
+    alert("你好, " + name + "！\n（来自自定义函数 showMessage）");
+  }
+
+  // 9. 事件模拟
+  document.getElementById('eventDemoBtn').addEventListener('click', function() {
+    var now = new Date().toLocaleTimeString();
+    document.getElementById('eventOutput').innerHTML = `onclick 事件触发于 ${now}`;
+  });
+
+  // 10. DOM 更新
+  document.getElementById('updateTextBtn').addEventListener('click', function() {
+    var input = document.getElementById('demoInput').value;
+    document.getElementById('demoTarget').textContent = input || "（空内容）";
+  });
+  document.getElementById('colorBtn').addEventListener('click', function() {
+    var target = document.getElementById('demoTarget');
+    var colors = ['#fef9c3', '#dbeafe', '#fce7f3', '#dcfce7', '#f3e8ff'];
+    var randomColor = colors[Math.floor(Math.random() * colors.length)];
+    target.style.backgroundColor = randomColor;
+  });
+
+  // 11. 列表添加
+  document.getElementById('addItemBtn').addEventListener('click', function() {
+    var input = document.getElementById('itemInput');
+    var text = input.value.trim();
+    if (text === "") return;
+    var li = document.createElement('li');
+    li.textContent = text;
+    li.style.fontSize = "1rem";
+    document.getElementById('itemList').appendChild(li);
+    input.value = "";
+  });
+  document.getElementById('clearListBtn').addEventListener('click', function() {
+    document.getElementById('itemList').innerHTML = "";
+  });
+
+  // 12. console 调试
+  document.getElementById('consoleBtn').addEventListener('click', function() {
+    console.log("🔍 控制台调试信息：");
+    console.log("时间:", new Date().toLocaleString());
+    console.log("提示: 使用 console.log() 可以输出变量值，帮助排查问题。");
+    document.getElementById('consoleOutput').innerHTML = "✅ 已向控制台输出调试信息，请按 F12 查看 Console。";
+  });
+
+  // 初始化
+  showSlide(0);
+</script>
+
+</body>
+</html>

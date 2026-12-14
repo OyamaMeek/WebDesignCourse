@@ -4,11 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>用户登录</title>
+    <!--饮用css-->
     <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
+<!--页面的主体内容-->
     <main class="login-box">
         <h1 class="login-title">登录界面</h1>
+<!--        表单-->
         <form id="loginForm" class="login-form" action="#" method="post">
             <div class="form-row">
                 <label for="username">姓名：</label>
@@ -27,34 +30,35 @@
             </div>
             <div class="form-actions">
                 <button type="submit" class="login-btn">登录</button>
+
                 <a href="register.html" class="register-link">注册</a>
             </div>
             <p id="loginMessage" class="form-message" aria-live="polite"></p>
         </form>
     </main>
+<!--登录用不上吧-->
+<!--    <script>-->
+<!--        const loginForm = document.getElementById('loginForm');-->
+<!--        const forgotBtn = document.getElementById('forgotBtn');-->
+<!--        const loginMessage = document.getElementById('loginMessage');-->
 
-    <script>
-        const loginForm = document.getElementById('loginForm');
-        const forgotBtn = document.getElementById('forgotBtn');
-        const loginMessage = document.getElementById('loginMessage');
+<!--        loginForm.addEventListener('submit', function (event) {-->
+<!--            event.preventDefault();-->
+<!--            const username = document.getElementById('username').value.trim();-->
+<!--            const password = document.getElementById('password').value.trim();-->
+<!--            if (!username || !password) {-->
+<!--                loginMessage.textContent = '请输入完整的用户名和密码。';-->
+<!--                loginMessage.className = 'form-message error';-->
+<!--                return;-->
+<!--            }-->
+<!--            loginMessage.textContent = '欢迎回来，' + username + '！登录成功。';-->
+<!--            loginMessage.className = 'form-message success';-->
+<!--        });-->
 
-        loginForm.addEventListener('submit', function (event) {
-            event.preventDefault();
-            const username = document.getElementById('username').value.trim();
-            const password = document.getElementById('password').value.trim();
-            if (!username || !password) {
-                loginMessage.textContent = '请输入完整的用户名和密码。';
-                loginMessage.className = 'form-message error';
-                return;
-            }
-            loginMessage.textContent = '欢迎回来，' + username + '！登录成功。';
-            loginMessage.className = 'form-message success';
-        });
-
-        forgotBtn.addEventListener('click', function () {
-            loginMessage.textContent = '请联系管理员或通过注册邮箱重置密码。';
-            loginMessage.className = 'form-message info';
-        });
-    </script>
+<!--        forgotBtn.addEventListener('click', function () {-->
+<!--            loginMessage.textContent = '请联系管理员或通过注册邮箱重置密码。';-->
+<!--            loginMessage.className = 'form-message info';-->
+<!--        });-->
+<!--    </script>-->
 </body>
 </html>
