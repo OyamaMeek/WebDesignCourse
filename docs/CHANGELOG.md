@@ -77,6 +77,7 @@
   - `tests/test_login_register.py`
   - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**：登录页已包含在 `6bfe4fd add:261214`，注册页与测试为 `4ae3f4f feat: complete registration form and test login navigation`。自动审批拒绝向 `origin/main` 推送，后者保留在本地。
+- **Git 提交**：登录页已包含在 `6bfe4fd add:261214`，注册页与测试为 `4ae3f4f feat: complete registration form and test login navigation`。
+- **推送记录**：2026-12-14 20:36 经用户确认，将 `4ae3f4f` 和 `df8ac8e docs: record registration assignment commit` 普通推送到 `origin/main`，核对本地与远端跟踪分支均为 `df8ac8e`。
 
 ---
