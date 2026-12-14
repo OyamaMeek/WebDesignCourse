@@ -6,8 +6,9 @@
     <title>注册</title>
     <style>
         body{
-            background: url("./img/zhuce.jpeg") no-repeat center center;
-
+            background: url("./img/zhuce.jpeg") no-repeat center center fixed;
+            background-size: cover;
+            font-family: sans-serif;
         }
         .layout{
             width: 900px;
@@ -18,8 +19,6 @@
         }
         .left{
             float: left;
-            margin:15px auto;
-            margin-left: 15px;
             margin:15px;
         }
         .left p:first-child{
@@ -29,25 +28,50 @@
         }
         .left p:last-child{
             font-size:20px;
-            color:#ffd026;
+            color:#a6a6a6;
         }
         .center{
             float: left;
+            margin-top:25px;
         }
-        .td_left{
+        td:first-child{
             width:100px;
             height:45px;
             text-align:right;
         }
+        td:last-child{
+            padding-left:50px;
+        }
         .right{
             float: right;
+            margin:30px 15px;
         }
-        #username,
-        #password{
+        .right a{
+            color:pink;
+        }
+        input:not([type="radio"]){
             width:250px;
             height:32px;
-            boder:1px solid #a6a6a6;
-            boder-
+            padding-left:10px;
+            border:1px solid #a6a6a6;
+            border-radius:5px;
+        }
+        #captcha{
+            width:110px;
+            vertical-align:middle;
+        }
+        img{
+            width:55px;
+            height:32px;
+            vertical-align:middle;
+        }
+        input[type="submit"]{
+            width:150px;
+            height:40px;
+            padding:0;
+            border:none;
+            border-radius:0;
+            background-color:#ffd026;
         }
 
     </style>
@@ -55,29 +79,56 @@
 </head>
 <body>
 <div>
-    <div>
-        <div>
+    <div class="layout">
+        <div class="left">
             <p>新用户注册</p>
-            <p>USERREGISTER</p>
+            <p>USER REGISTER</p>
         </div>
         <div class="center">
             <div>
-                <form action="#" id="form" method="get">
+                <form id="form" method="post" onsubmit="return false">
                     <table>
                         <tr>
-                            <td><label for="username">用户名:</label></td>
-                            <td><input type="text" id="username" name="username"></td>
+                            <td><label for="username">用户名</label></td>
+                            <td><input type="text" id="username" name="username" placeholder="请输入用户名"></td>
                         </tr>
                         <tr>
-                            <td><label for="password">密码:</label></td>
+                            <td><label for="password">密码</label></td>
                             <td><input type="password" id="password" name="password" placeholder="请输入密码"></td>
                         </tr>
                         <tr>
-                            <td><label for="email">邮箱:</label></td>
-                            <td><input type="email" id="email" name="email"></td>
+                            <td><label for="email">Email</label></td>
+                            <td><input type="email" id="email" name="email" placeholder="请输入邮箱"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="name">姓名</label></td>
+                            <td><input type="text" id="name" name="name" placeholder="请输入姓名"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="phone">手机号</label></td>
+                            <td><input type="tel" id="phone" name="phone" placeholder="请输入手机号"></td>
+                        </tr>
+                        <tr>
+                            <td>性别</td>
+                            <td>
+                                <label><input type="radio" name="gender" value="male" checked> 男</label>
+                                <label><input type="radio" name="gender" value="female"> 女</label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><label for="birthday">出生日期</label></td>
+                            <td><input type="date" id="birthday" name="birthday"></td>
+                        </tr>
+                        <tr>
+                            <td><label for="captcha">验证码</label></td>
+                            <td>
+                                <input type="text" id="captcha" name="captcha" placeholder="请输入验证码">
+                                <img src="./img/ma.jpg" alt="验证码">
+                            </td>
                         </tr>
 
                         <tr>
+                            <td></td>
                             <td>
                                 <input type="submit" value="注册">
                             </td>
@@ -87,8 +138,8 @@
                 </form>
             </div>
         </div>
-        <div>
-            已有账号？立即登录
+        <div class="right">
+            已有账号？<a href="./index.html">立即登录</a>
         </div>
     </div>
 </div>

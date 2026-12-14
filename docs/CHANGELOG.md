@@ -60,3 +60,23 @@
 - **Git 提交**：`28c4e68 fix: remove lesson text from exhibition homepage`；已普通推送至 `origin/main`。
 
 ---
+
+## [2026-12-14 20:35] 完成登录与注册页面作业
+
+- **需求/问题描述**：
+  > 参照课堂截图完成登录与注册页面，保留已写好的部分，修正错误。
+
+- **实际实现的功能与改动**：
+  - 修正登录表单居中、样式选择器、记住我标签与忘记密码按钮类型。
+  - 保留注册表格与浮动布局，补齐姓名、手机号、性别、出生日期、验证码和立即登录链接。两页均为静态演示，阻止表单提交。
+  - 新增 3 项测试，修改前均失败，修改后均通过。全套 7 项中 4 项通过，另 3 项为未改动的墨荷页面与导航测试失败。
+  - ego-browser 验证两页往返、控件操作和三张图片加载，差异检查通过。未截图。
+
+- **涉及文件**：
+  - `assignments/261214/index.html`、`assignments/261214/register.html`
+  - `tests/test_login_register.py`
+  - `memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
+
+- **Git 提交**：登录页已包含在 `6bfe4fd add:261214`，注册页与测试待提交。
+
+---
