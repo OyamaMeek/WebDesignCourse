@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="signal-title signal-desc">
+  <title id="signal-title">信号从旅行者号传到地球深空网天线的示意图</title>
+  <desc id="signal-desc">左侧是旅行者号，无线电信号沿箭头方向向右传到地球。地球周围约每隔 120 度经度有一处深空网设施：美国戈尔德斯通、西班牙马德里、澳大利亚堪培拉。地球自转时，总有一处设施能看到探测器。示意图，未按比例绘制。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#828fff"/>
+    </marker>
+  </defs>
+  <rect width="960" height="400" fill="#010102"/>
+  <g font-family="-apple-system, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="32" y="40" fill="#8a8f98" font-size="13">示意图，未按比例绘制</text>
+
+    <g transform="translate(120 200)">
+      <path d="M-34 -6 A 36 36 0 0 0 34 -6 Z" fill="#d0d6e0"/>
+      <rect x="-12" y="-6" width="24" height="22" fill="#c9a24a"/>
+      <line x1="12" y1="10" x2="60" y2="40" stroke="#d0d6e0" stroke-width="2"/>
+      <text x="0" y="78" fill="#f7f8f8" font-size="16" text-anchor="middle">① 旅行者号</text>
+      <text x="0" y="100" fill="#8a8f98" font-size="12" text-anchor="middle">高增益天线朝向地球</text>
+    </g>
+
+    <g stroke="#828fff" stroke-width="2" fill="none">
+      <path d="M200 200 L640 200" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+      <path d="M260 170 q 12 30 0 60"/>
+      <path d="M380 165 q 14 35 0 70"/>
+      <path d="M500 160 q 16 40 0 80"/>
+    </g>
+    <text x="420" y="140" fill="#d0d6e0" font-size="16" text-anchor="middle">② 无线电信号以光速传播</text>
+    <text x="420" y="268" fill="#8a8f98" font-size="12" text-anchor="middle">1990 年：约 60 亿千米，单程约 5 小时 33 分</text>
+
+    <g transform="translate(760 200)">
+      <circle r="70" fill="#1d3b6e"/>
+      <circle r="70" fill="none" stroke="#5e9bd6" stroke-width="2"/>
+      <path d="M-20 -50 q 30 10 40 40 q -10 30 -40 30 q -20 -20 0 -70" fill="#2f6b4a" opacity="0.8"/>
+      <circle cx="0" cy="-70" r="6" fill="#f7f8f8"/>
+      <circle cx="60.6" cy="35" r="6" fill="#f7f8f8"/>
+      <circle cx="-60.6" cy="35" r="6" fill="#f7f8f8"/>
+      <text x="0" y="-86" fill="#f7f8f8" font-size="14" text-anchor="middle">戈尔德斯通（美国）</text>
+      <text x="74" y="62" fill="#f7f8f8" font-size="14">马德里（西班牙）</text>
+      <text x="-74" y="62" fill="#f7f8f8" font-size="14" text-anchor="end">堪培拉（澳大利亚）</text>
+      <path d="M 92 -40 A 100 100 0 0 1 92 40" fill="none" stroke="#8a8f98" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="0" y="128" fill="#f7f8f8" font-size="16" text-anchor="middle">③ 深空网三处天线接力接收</text>
+      <text x="0" y="150" fill="#8a8f98" font-size="12" text-anchor="middle">三处约相隔 120° 经度，地球自转时轮流接收</text>
+    </g>
+  </g>
+</svg>

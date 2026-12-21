@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>影像档案 · 深空来信</title>
+  <meta name="theme-color" content="#010102">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img class="brand__mark" src="images/brand-mark.svg" alt="" width="32" height="32"><span class="brand__name">深空来信</span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="flybys.html">飞掠年表</a></li>
+          <li><a href="gallery.html" aria-current="page">影像档案</a></li>
+          <li><a href="signals.html">深空信号</a></li>
+          <li><a href="letter.html">写封回信</a></li>
+          <li><a href="about.html">关于本站</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <ol>
+        <li><a href="index.html">首页</a></li>
+        <li><span aria-current="page">影像档案</span></li>
+      </ol>
+    </nav>
+
+    <header class="page-head">
+      <p class="eyebrow">问题二 · 它看到了什么？</p>
+      <h1>六张从深空传回的照片</h1>
+      <p>四张拍自行星系统，两张回望地球。点任意一张照片进入全屏展厅，可以放大到原图细节、逐张浏览，并查看拍摄日期、拍摄位置和处理方式。</p>
+    </header>
+    <noscript><p class="notice">筛选和全屏查看需要 JavaScript。下方资料索引列出了全部六张照片，可以直接阅读。</p></noscript>
+
+    <div class="filters">
+      <fieldset>
+        <legend>按拍摄主题</legend>
+        <div class="chip-group">
+          <button class="chip" type="button" data-topic="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-topic="planets" aria-pressed="false">行星之旅</button>
+          <button class="chip" type="button" data-topic="earth" aria-pressed="false">回望地球</button>
+        </div>
+      </fieldset>
+    </div>
+    <p class="result-count" id="gallery-count" aria-live="polite">显示 <strong>6</strong> 张照片</p>
+
+    <div class="exhibit" id="gallery-grid" data-view-scope></div>
+
+    <section class="section--tight" aria-labelledby="index-title">
+      <h2 id="index-title">资料索引</h2>
+      <div class="table-wrap table-wrap--wide">
+        <table>
+          <caption>旅行者号影像资料（按拍摄日期排序）</caption>
+          <thead>
+            <tr>
+              <th scope="col">缩略图</th>
+              <th scope="col">拍摄日期</th>
+              <th scope="col">探测器</th>
+              <th scope="col">观察对象</th>
+              <th scope="col">影像编号与来源</th>
+              <th scope="col">站内解读</th>
+            </tr>
+          </thead>
+          <tbody id="gallery-body">
+            <tr><td><img class="thumb" src="images/earth-moon.jpg" width="565" height="790" alt="弯月形的地球与更暗的月球"></td><td><time datetime="1977-09-18">1977-09-18</time></td><td>旅行者 1 号</td><th scope="row">地球与月球同框</th><td><a href="https://science.nasa.gov/photojournal/crescent-earth-and-moon/" target="_blank" rel="noopener noreferrer">PIA00013</a> · NASA/JPL</td><td><a href="pages/earth-moon.html">同框的地球和月球</a></td></tr>
+            <tr><td><img class="thumb" src="images/io.jpg" width="325" height="400" alt="木卫一边缘升起的喷发羽流"></td><td><time datetime="1979-03-04">1979-03-04</time></td><td>旅行者 1 号</td><th scope="row">木卫一的火山羽流</th><td><a href="https://science.nasa.gov/photojournal/io-volcanic-eruption/" target="_blank" rel="noopener noreferrer">PIA00373</a> · NASA/JPL</td><td><a href="pages/jupiter.html#v1">木卫一边缘的喷泉</a></td></tr>
+            <tr><td><img class="thumb" src="images/saturn.jpg" width="408" height="539" alt="土星 B 环上的暗色辐条"></td><td><time datetime="1981-08-03">1981-08-03</time></td><td>旅行者 2 号</td><th scope="row">土星 B 环的辐条</th><td><a href="https://science.nasa.gov/photojournal/saturns-b-ring/" target="_blank" rel="noopener noreferrer">PIA02274</a> · NASA/JPL</td><td><a href="pages/saturn.html#v2">从土星分开的两条航线</a></td></tr>
+            <tr><td><img class="thumb" src="images/uranus.jpg" width="719" height="386" alt="天王星明亮云层前的细暗环"></td><td><time datetime="1986-01-24">1986-01-24</time></td><td>旅行者 2 号</td><th scope="row">天王星的暗环</th><td><a href="https://science.nasa.gov/photojournal/rings-of-uranus-2/" target="_blank" rel="noopener noreferrer">PIA01985</a> · NASA/JPL</td><td><a href="pages/uranus.html#v2">暗环为什么看得见</a></td></tr>
+            <tr><td><img class="thumb" src="images/neptune.jpg" width="1000" height="1000" alt="增强对比度的海王星，大暗斑旁有白色细云"></td><td><time datetime="1989-08-14">1989-08-14</time></td><td>旅行者 2 号</td><th scope="row">海王星大暗斑与亮云</th><td><a href="https://science.nasa.gov/photojournal/neptune-3/" target="_blank" rel="noopener noreferrer">PIA02210</a> · NASA/JPL</td><td><a href="pages/neptune.html#v2">大暗斑上方的亮云</a></td></tr>
+            <tr><td><img class="thumb" src="images/pale-blue-dot.jpg" width="5230" height="5175" alt="散射光带中的地球亮点"></td><td><time datetime="1990-02-14">1990-02-14</time></td><td>旅行者 1 号</td><th scope="row">暗淡蓝点</th><td><a href="https://science.nasa.gov/resource/voyager-pale-blue-dot-download/" target="_blank" rel="noopener noreferrer">PIA23645</a> · NASA/JPL-Caltech</td><td><a href="pages/pale-blue-dot.html">光带里的地球</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">拍摄日期取自 NASA 影像说明。照片在网页发布或重新处理的时间另有记录：例如《暗淡蓝点》拍摄于 1990 年，现用版本是 2020 年重新处理的。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>深空来信 · 《网页与网站开发基础》期末大作业 · B 方向「科技与未来」</p>
+      <p>作者：【姓名待填】 · 学号：【学号待填】 · 专业班级：【专业班级待填】</p>
+      <p>照片与三维模型来自 NASA/JPL，逐项出处见 <a href="about.html#credits">关于本站</a>。</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/viewer.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+</body>
+</html>

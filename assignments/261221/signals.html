@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深空信号 · 深空来信</title>
+  <meta name="theme-color" content="#010102">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img class="brand__mark" src="images/brand-mark.svg" alt="" width="32" height="32"><span class="brand__name">深空来信</span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="flybys.html">飞掠年表</a></li>
+          <li><a href="gallery.html">影像档案</a></li>
+          <li><a href="signals.html" aria-current="page">深空信号</a></li>
+          <li><a href="letter.html">写封回信</a></li>
+          <li><a href="about.html">关于本站</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <ol>
+        <li><a href="index.html">首页</a></li>
+        <li><span aria-current="page">深空信号</span></li>
+      </ol>
+    </nav>
+
+    <header class="page-head">
+      <p class="eyebrow">问题三 · 地球怎样收到这封信？</p>
+      <h1>1990 年的这束信号，出发后多久能抵达地球？</h1>
+      <p>无线电信号和光一样，以每秒约 30 万千米的速度传播。选一次拍摄时的距离，再选单程或往返，就能估算信号在路上飞了多久。</p>
+    </header>
+
+    <form class="calc" id="delay-form" aria-labelledby="calc-title">
+      <div class="panel">
+        <h2 id="calc-title" class="visually-hidden">信号时延估算</h2>
+        <fieldset class="form-group">
+          <legend class="eyebrow">拍摄情景</legend>
+          <label class="option" for="scene-1977"><input type="radio" id="scene-1977" name="scene" value="1977"> 1977 年地月合影 · 约 11,660,000 千米</label>
+          <label class="option" for="scene-1990"><input type="radio" id="scene-1990" name="scene" value="1990" checked> 1990 年暗淡蓝点 · 约 6,000,000,000 千米</label>
+        </fieldset>
+        <fieldset class="form-group">
+          <legend class="eyebrow">计算方式</legend>
+          <label class="option" for="trip-one"><input type="radio" id="trip-one" name="trip" value="1" checked> 单程：探测器到地球</label>
+          <label class="option" for="trip-round"><input type="radio" id="trip-round" name="trip" value="2"> 往返：假设地球立即应答</label>
+        </fieldset>
+      </div>
+
+      <div class="panel" aria-live="polite">
+        <p class="eyebrow" id="delay-scene">1990 年 2 月 14 日 · 暗淡蓝点 · 单程</p>
+        <label for="delay-result" class="muted small">信号传播时间</label>
+        <output class="result" id="delay-result" for="scene-1977 scene-1990 trip-one trip-round">约 5 小时 33 分 20 秒</output>
+        <p class="formula" id="delay-formula">6,000,000,000 千米 × 1 ÷ 300,000 千米/秒 = 20,000 秒</p>
+        <p class="small muted">距离为拍摄时的历史估计值，光速取近似值 300,000 千米/秒。结果只算信号在路上的时间，不含排队等待、数据传输和处理耗时。</p>
+      </div>
+    </form>
+
+    <div class="signal-demo is-one-way" id="signal-demo" aria-hidden="true">
+      <span class="signal-demo__end signal-demo__end--probe">探测器</span>
+      <span class="signal-demo__track"></span>
+      <span class="signal-demo__dot"></span>
+      <span class="signal-demo__end signal-demo__end--earth">地球</span>
+    </div>
+    <p class="small muted">光点演示传播方向，时间已压缩，与实际时长无关。</p>
+
+    <section class="scale" id="scale" aria-labelledby="scale-title">
+      <h2 id="scale-title">把这些距离放在同一把尺上</h2>
+      <p class="scale__intro">计算器给出的是一个数字。下面三种画法分别回答：这些距离按真实比例有多悬殊，光要走多久，缩到手边又是多大。每一部分都注明是真实比例还是示意比例。</p>
+
+      <div class="scale__part">
+        <div class="scale__head">
+          <h3>光之尺</h3>
+          <span class="scale__kind scale__kind--real">真实比例</span>
+        </div>
+        <p>尺子左端是地球。拖动滑块改变尺子代表的长度：短到能看清月球时，照片的拍摄位置还远在屏幕外；拉长到能放下《暗淡蓝点》时，地球和月球已经挤进同一个像素。</p>
+        <svg class="scale__svg" id="scale-svg" role="img" aria-label="真实比例的距离尺，左端是地球，刻度依次是月球、1977 年拍摄地月合影的位置、1990 年拍摄暗淡蓝点的位置和 1 号越过日球层顶的位置"></svg>
+        <div class="scale__controls">
+          <label for="scale-zoom">尺子长度</label>
+          <input type="range" id="scale-zoom" min="5.5" max="10.4" step="0.01" value="5.7" aria-describedby="scale-pixel">
+          <output id="scale-span" for="scale-zoom"></output>
+        </div>
+        <p class="small muted" id="scale-pixel"></p>
+        <p class="small" id="scale-beyond" aria-live="polite"></p>
+        <div class="scale__photon-row">
+          <button class="btn btn--small" type="button" id="scale-launch" aria-pressed="false">从地球发出一束光</button>
+          <p class="scale__clock">已飞行 <output id="scale-clock">0 秒</output></p>
+        </div>
+        <p class="small" id="scale-photon-status" aria-live="polite">光点按真实光速前进，不压缩时间：1.28 秒后越过月球，到木星要等四十多分钟。</p>
+      </div>
+
+      <div class="scale__part">
+        <div class="scale__head">
+          <h3>从月球到星际边界</h3>
+          <span class="scale__kind">示意比例 · 对数刻度</span>
+        </div>
+        <p>这一行刻度每前进一大格，距离乘以 10。只有这样，相差几万倍的距离才能放进同一屏；格子之间的长短不代表真实比例。</p>
+        <div class="scale-log" aria-hidden="true">
+          <span style="--pos: 0%">10 万千米</span><span style="--pos: 16.67%">100 万</span><span style="--pos: 33.33%">1000 万</span><span style="--pos: 50%">1 亿</span><span style="--pos: 66.67%">10 亿</span><span style="--pos: 83.33%">100 亿</span><span style="--pos: 100%">1000 亿千米</span>
+        </div>
+        <ol class="scale-log__list" id="scale-list"></ol>
+      </div>
+
+      <div class="scale__part scale__model">
+        <div class="scale__head">
+          <h3>如果地球缩成 1 毫米</h3>
+          <span class="scale__kind scale__kind--real">真实比例 · 缩小约 127 亿倍</span>
+        </div>
+        <p>地球直径约 12,742 千米。把它缩成一粒 1 毫米的沙子，其他距离按同样比例缩小：</p>
+        <dl class="model">
+          <div><dt>月球</dt><dd><strong>3</strong> 厘米</dd></div>
+          <div><dt>太阳</dt><dd><strong>11.7</strong> 米</dd></div>
+          <div><dt>木星（平均）</dt><dd><strong>61</strong> 米</dd></div>
+          <div><dt>海王星（平均）</dt><dd><strong>353</strong> 米</dd></div>
+          <div><dt>拍下《暗淡蓝点》的位置</dt><dd><strong>471</strong> 米</dd></div>
+          <div><dt>1 号越过日球层顶</dt><dd><strong>1.43</strong> 千米</dd></div>
+        </dl>
+        <p class="small muted">从你手里这粒沙子出发，走一千四百多米，才到旅行者 1 号离开日球层的地方。行星距离取到太阳的平均值，其余取自本页的拍摄距离与 NASA 公布的越界距离。</p>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="table-title">
+      <h2 id="table-title">四种组合对照</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>按距离 ÷ 光速估算，结果取整到秒</caption>
+          <thead>
+            <tr>
+              <th scope="col">拍摄情景</th>
+              <th scope="col">近似地球距离</th>
+              <th scope="col">单程传播时间</th>
+              <th scope="col">假设立即应答的往返时间</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1977 年地月合影</th><td>11,660,000 千米</td><td>约 39 秒</td><td>约 1 分 18 秒</td></tr>
+            <tr><th scope="row">1990 年暗淡蓝点</th><td>6,000,000,000 千米</td><td>约 5 小时 33 分 20 秒</td><td>约 11 小时 6 分 40 秒</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">距离来源：1977 年取自 <a href="https://science.nasa.gov/photojournal/crescent-earth-and-moon/" target="_blank" rel="noopener noreferrer">PIA00013 图注</a>；1990 年采用 NASA《<a href="https://science.nasa.gov/svs/revisiting-the-pale-blue-dot-at-30/" target="_blank" rel="noopener noreferrer">Revisiting the Pale Blue Dot at 30</a>》中的估计。光速说明见 NASA《<a href="https://science.nasa.gov/learn/basics-of-space-flight/chapter6-1/" target="_blank" rel="noopener noreferrer">Basics of Space Flight</a>》。</p>
+    </section>
+
+    <section class="section--tight" aria-labelledby="months-title">
+      <h2 id="months-title">信号只飞了几个小时，照片为什么几个月才收齐？</h2>
+      <div class="reading">
+        <p>5 个半小时只是一束信号从探测器飞到地球的时间。1990 年 2 月 14 日拍下的“太阳系全家福”是一整组照片，先存在探测器上，再分批发回。按 NASA 的记录，这组影像经过四次通信，直到 <time datetime="1990-05-01">1990 年 5 月 1 日</time>才全部到达地球。</p>
+        <p>决定收齐时间的，是数据量、传输速率和地面天线的排班。信号在路上飞多久，只占其中很小的一部分。</p>
+      </div>
+      <div class="grid grid--2">
+        <article class="card">
+          <span class="card__badge">三级页</span>
+          <h3>地球如何接收照片</h3>
+          <p>从探测器发出信号，到三处深空网天线接力接收，再到照片被重新拼出来。</p>
+          <a class="link-more" href="pages/dsn.html">读接收过程</a>
+        </article>
+        <article class="card">
+          <span class="card__badge">三级页</span>
+          <h3>相机关机后的发现</h3>
+          <p>没有照片以后，仪器怎样告诉我们探测器已经进入星际空间。</p>
+          <a class="link-more" href="pages/heliopause.html">读星际边界</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>深空来信 · 《网页与网站开发基础》期末大作业 · B 方向「科技与未来」</p>
+      <p>作者：【姓名待填】 · 学号：【学号待填】 · 专业班级：【专业班级待填】</p>
+      <p>照片与三维模型来自 NASA/JPL，逐项出处见 <a href="about.html#credits">关于本站</a>。</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/signals.js" defer></script>
+  <script src="js/scale.js" defer></script>
+</body>
+</html>

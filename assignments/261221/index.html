@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>深空来信 · 旅行者号的两次回望</title>
+  <meta name="description" content="跟着旅行者号飞越土星，拆开看它的仪器，再从 1990 年的《暗淡蓝点》里找到地球。">
+  <meta name="theme-color" content="#010102">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/boot.js"></script>
+</head>
+<body class="page-home">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img class="brand__mark" src="images/brand-mark.svg" alt="" width="32" height="32"><span class="brand__name">深空来信</span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html" aria-current="page">首页</a></li>
+          <li><a href="flybys.html">飞掠年表</a></li>
+          <li><a href="gallery.html">影像档案</a></li>
+          <li><a href="signals.html">深空信号</a></li>
+          <li><a href="letter.html">写封回信</a></li>
+          <li><a href="about.html">关于本站</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="flight" id="flight" aria-labelledby="flight-title">
+      <div class="flight__sticky">
+        <div class="flight__stage">
+          <img class="flight__cover" src="images/flyby-cover.webp" width="1600" height="900"
+            alt="三维演示静帧：旅行者号的碟形天线、金色机身和细长的仪器杆，背后是带环的土星">
+          <canvas class="flight__canvas" role="img"
+            aria-label="三维演示：旅行者 1 号飞越土星，镜头随页面滚动从天线近景转到土星环上方"></canvas>
+          <div class="flight__shade" aria-hidden="true"></div>
+        </div>
+
+        <div class="flight__overlay">
+          <div class="container flight__title">
+            <p class="flight__tag">旅行者 1 号 · 1980 年 11 月 · 三维演示</p>
+            <h1 id="flight-title">深空来信</h1>
+            <p>两张从深空传回的照片，一段飞过四颗行星的航程。</p>
+            <div class="btn-row">
+              <a class="btn btn--primary" id="jump-photo" href="#lookback">跳到照片</a>
+              <a class="btn" href="#route">按故事顺序读</a>
+            </div>
+          </div>
+
+          <div class="container flight__captions">
+            <section class="caption is-active" data-from="0" data-to="0.34" aria-labelledby="cap-1">
+              <h2 id="cap-1">1980 年 11 月 · 旅行者 1 号抵达土星</h2>
+              <p>它为了近距离看一眼土卫六调整了航线。往下滚动，镜头会绕到机身后方，土星从暗处露出亮边。</p>
+              <a class="link-more" href="pages/saturn.html#v1">进入土星详情</a>
+            </section>
+            <section class="caption" data-from="0.34" data-to="0.74" aria-labelledby="cap-2">
+              <h2 id="cap-2">贴着环面飞过</h2>
+              <p>近处的环带从画面下缘扫过，远侧的环带被球体挡住。向上滚动，可以按原路回看这一段。</p>
+              <a class="link-more" href="flybys.html?planet=saturn">查看两条航线</a>
+            </section>
+            <section class="caption" data-from="0.74" data-to="0.86" aria-labelledby="cap-3">
+              <h2 id="cap-3">向北离开行星轨道面</h2>
+              <p>飞过土卫六之后，1 号的航线被土星引力偏向北方，此后再没有经过别的行星。</p>
+            </section>
+            <section class="caption caption--final" data-from="0.86" data-to="1.01" aria-labelledby="cap-4">
+              <p class="flight__tag">时间跳到 1990 年 2 月 14 日 · 回望地球</p>
+              <h2 id="cap-4">你能找到地球吗？</h2>
+              <a class="btn" href="#lookback">看这张照片</a>
+            </section>
+          </div>
+
+          <div class="container flight__bar">
+            <div class="flight__controls" role="group" aria-label="三维场景控制" hidden>
+              <button class="btn btn--small" type="button" data-action="left">向左看</button>
+              <button class="btn btn--small" type="button" data-action="right">向右看</button>
+              <button class="btn btn--small" type="button" data-action="reset">复位</button>
+              <button class="btn btn--small" type="button" data-action="pause" aria-pressed="false">暂停动态</button>
+            </div>
+            <button class="btn btn--small" type="button" id="flight-open" hidden>打开三维查看</button>
+            <p class="flight__note">三维演示 · 距离与时间未按比例 · 模型：NASA</p>
+          </div>
+        </div>
+
+        <p class="flight__status" role="status" hidden></p>
+        <div class="flight__progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <section class="lookback" id="lookback" aria-labelledby="lookback-title">
+      <div class="container">
+        <div class="lookback__head">
+          <p class="eyebrow" id="lookback-eyebrow">1990 年 2 月 14 日 · 回望地球</p>
+          <h2 id="lookback-title" tabindex="-1">你能找到地球吗？</h2>
+          <p class="lead reading" id="lookback-lead">飞掠土星近十年后，旅行者 1 号转过相机，拍下了它最后一组照片。下面是其中最著名的一张。</p>
+        </div>
+
+        <div class="lookback__switch" role="group" aria-label="选择回望的年份">
+          <button class="year-toggle" type="button" data-year="1977" aria-pressed="false">
+            <span class="year-toggle__num">1977</span><span class="year-toggle__label">地月合影</span>
+          </button>
+          <span class="lookback__span" aria-hidden="true">相隔 12 年 5 个月</span>
+          <button class="year-toggle" type="button" data-year="1990" aria-pressed="true">
+            <span class="year-toggle__num">1990</span><span class="year-toggle__label">暗淡蓝点</span>
+          </button>
+        </div>
+
+        <div class="lookback__grid">
+          <figure class="lookback__photo">
+            <img id="lookback-img" src="images/pale-blue-dot.jpg" width="5230" height="5175"
+              alt="《暗淡蓝点》2020 年重制版：黑色背景上几道散射光带，地球是画面中心略偏右、光带里的一个淡蓝色小点">
+            <figcaption id="lookback-caption">
+              <span id="lookback-caption-text">《暗淡蓝点》2020 年重制版。光带是阳光在相机光学系统里的散射，地球就在中心略偏右的那条光带里。</span>
+              <span class="credit" id="lookback-credit">图：NASA/JPL-Caltech · PIA23645</span>
+            </figcaption>
+          </figure>
+
+          <div class="lookback__side">
+            <p class="bignum" aria-hidden="true"><span class="bignum__value" id="lookback-bignum">60</span><span class="bignum__unit" id="lookback-bigunit">亿千米</span></p>
+            <dl class="facts">
+              <div><dt>拍摄日期</dt><dd><time id="lookback-date" datetime="1990-02-14">1990 年 2 月 14 日</time></dd></div>
+              <div><dt>探测器</dt><dd id="lookback-probe">旅行者 1 号</dd></div>
+              <div><dt>地球距离</dt><dd id="lookback-distance">约 60 亿千米</dd></div>
+              <div><dt>信号单程</dt><dd id="lookback-delay">约 5 小时 33 分 20 秒</dd></div>
+              <div><dt>影像编号</dt><dd><a id="lookback-source" href="https://science.nasa.gov/resource/voyager-pale-blue-dot-download/" target="_blank" rel="noopener noreferrer">PIA23645</a></dd></div>
+            </dl>
+            <p id="lookback-text">在这个距离上，地球在相机里不到一个像素。照片里那个淡蓝色的点，就是当时地球上所有人所在的地方。</p>
+            <p><a class="link-more" id="lookback-link" href="pages/pale-blue-dot.html">在原图里寻找地球</a></p>
+            <p><a class="link-more" id="lookback-signal" href="signals.html?scene=1990">算一算这束信号要飞多久</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="explorer" id="explorer" aria-labelledby="explorer-title">
+      <div class="explorer__stage">
+        <canvas class="explorer__canvas" role="img" aria-label="可旋转的旅行者号三维模型，选中的部件会被镜头拉近"></canvas>
+        <div class="explorer__hotspots"></div>
+        <p class="explorer__status" role="status" hidden></p>
+      </div>
+
+      <div class="explorer__rail">
+        <p class="eyebrow">拆开看旅行者号 · 三维模型</p>
+        <h2 id="explorer-title">它带着什么飞了近五十年</h2>
+        <p class="explorer__intro">拖动旋转模型，点击部件或下面的名称，镜头会靠近它。按住 Ctrl 或 ⌘ 滚动缩放。</p>
+        <ul class="explorer__parts">
+          <li class="explorer__part" data-part-item="hga">
+            <button type="button" data-part="hga" aria-pressed="false">高增益天线</button>
+            <div class="explorer__desc">
+              <p>直径 3.7 米的碟形天线。所有科学数据都经它发回地球，所以探测器的姿态要让碟面一直朝着地球。</p>
+              <p class="explorer__more"><a class="link-more" href="pages/dsn.html">地面怎样接住它的信号</a></p>
+            </div>
+          </li>
+          <li class="explorer__part" data-part-item="scan">
+            <button type="button" data-part="scan" aria-pressed="false">扫描平台与相机</button>
+            <div class="explorer__desc">
+              <p>科学吊杆末端可以转动的平台，装着窄角与广角两台相机，以及红外、紫外光谱仪和光偏振计。本站的六张照片都出自这里的相机。</p>
+              <p>1990 年 2 月 14 日拍完“太阳系全家福”后，1 号的相机永久关闭。</p>
+              <p class="explorer__more"><a class="link-more" href="gallery.html">看它拍下的六张原图</a></p>
+            </div>
+          </li>
+          <li class="explorer__part" data-part-item="particles">
+            <button type="button" data-part="particles" aria-pressed="false">粒子与等离子体仪器</button>
+            <div class="explorer__desc">
+              <p>科学吊杆中段装着宇宙射线、低能带电粒子和等离子体仪器。相机关闭以后，正是这类仪器测出了探测器越过日球层顶的证据。</p>
+              <p class="explorer__more"><a class="link-more" href="pages/heliopause.html">读星际边界的证据</a></p>
+            </div>
+          </li>
+          <li class="explorer__part" data-part-item="rtg">
+            <button type="button" data-part="rtg" aria-pressed="false">核电源（RTG）</button>
+            <div class="explorer__desc">
+              <p>三台放射性同位素温差发电机串在吊杆上，发射时合计约 470 瓦。离太阳太远，太阳能板用不上；它们的电力逐年衰减，仪器也只能陆续关闭。</p>
+            </div>
+          </li>
+          <li class="explorer__part" data-part-item="mag">
+            <button type="button" data-part="mag" aria-pressed="false">磁强计吊杆</button>
+            <div class="explorer__desc">
+              <p>约 13 米长的吊杆把磁强计伸到远离机身的地方，避开探测器自身电子设备产生的磁场干扰。</p>
+            </div>
+          </li>
+          <li class="explorer__part" data-part-item="pws">
+            <button type="button" data-part="pws" aria-pressed="false">等离子体波天线</button>
+            <div class="explorer__desc">
+              <p>两根约 10 米长的鞭状天线，由等离子体波仪器和行星射电天文实验共用。这份模型里的天线比实物短。</p>
+            </div>
+          </li>
+          <li class="explorer__part" data-part-item="record">
+            <button type="button" data-part="record" aria-pressed="false">金唱片</button>
+            <div class="explorer__desc">
+              <p>固定在机身侧面的镀金铜唱片，收录了地球上的声音、音乐和图像，是写给未知读者的一封信。</p>
+              <p class="explorer__more"><a class="link-more" href="letter.html">也给它写一封回信</a></p>
+            </div>
+          </li>
+          <li class="explorer__part" data-part-item="bus">
+            <button type="button" data-part="bus" aria-pressed="false">十边形机身</button>
+            <div class="explorer__desc">
+              <p>机身的十个侧面装着计算机、无线电和姿态控制等电子设备，中央是推进剂贮箱。</p>
+            </div>
+          </li>
+        </ul>
+        <p class="explorer__credit">模型：NASA · Voyager Probe (B)，NASA/Michael D. Carbajal。部件说明依据 NASA《Voyager Instruments》。</p>
+      </div>
+
+      <div class="explorer__info" aria-live="polite" hidden>
+        <h3 class="explorer__info-title"></h3>
+        <div class="explorer__info-body"></div>
+      </div>
+
+      <div class="explorer__tools" role="group" aria-label="三维拆解控制">
+        <button class="btn btn--small" type="button" data-explorer="zoom-in" aria-label="放大">＋</button>
+        <button class="btn btn--small" type="button" data-explorer="zoom-out" aria-label="缩小">－</button>
+        <button class="btn btn--small" type="button" data-explorer="reset">复位</button>
+        <button class="btn btn--small" type="button" data-explorer="immersive" aria-pressed="false">沉浸观赏</button>
+      </div>
+    </section>
+
+    <section class="section idea" aria-labelledby="idea-title">
+      <div class="container">
+        <p class="eyebrow">为什么做这个网站</p>
+        <h2 id="idea-title" class="visually-hidden">从两张照片出发</h2>
+        <blockquote class="idea__quote">
+          <p>在第一张照片里，还能分清地球和月球。到 1990 年再看，地球小得几乎要从画面里消失。</p>
+          <p>我想从这两张照片出发，带读者跟着旅行者号飞过几颗行星，看看相机拍到了什么，算一算信号传回地球要多久。等读者在光带里找到那个小点，也就找到了我们所有人共同生活的地方。</p>
+        </blockquote>
+        <ol class="questions">
+          <li><strong>它飞过哪里？</strong>在星图上拖动时间，看两艘探测器为什么在土星附近分道扬镳。</li>
+          <li><strong>它看到了什么？</strong>从木卫一的火山到海王星上的云，逐张放大原图、核对拍摄时间。</li>
+          <li><strong>地球怎样收到这封信？</strong>把距离换算成信号飞行的时间，再给其中一艘探测器写一封回信。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section route" id="route" aria-labelledby="route-title">
+      <div class="container">
+        <div class="route__head">
+          <div>
+            <p class="eyebrow">故事路线 · 6 章 13 步</p>
+            <h2 id="route-title">从离开地球，到写下回信</h2>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="pages/earth-moon.html">从第 1 章开始</a>
+            <a class="btn" href="pages/earth-moon.html" data-journey-continue hidden>继续上次</a>
+          </div>
+        </div>
+        <ol class="route__list">
+          <li class="route__item" data-journey-page="pages/earth-moon.html">
+            <span class="route__year">1977</span>
+            <div><h3><a href="pages/earth-moon.html">离开地球</a></h3><p>发射 13 天后，它第一次回头，把地球和月球拍进同一张照片。</p></div>
+            <span class="route__badge">已读</span>
+          </li>
+          <li class="route__item" data-journey-page="flybys.html">
+            <span class="route__year">1979—1989</span>
+            <div><h3><a href="flybys.html">行星飞掠</a></h3><p>两条航线、六次飞掠。在星图上拖动时间，再逐站进入木星、土星、天王星和海王星。</p></div>
+            <span class="route__badge">已读</span>
+          </li>
+          <li class="route__item" data-journey-page="gallery.html">
+            <span class="route__year">六张原图</span>
+            <div><h3><a href="gallery.html">影像发现</a></h3><p>像参观摄影展一样，全屏放大从深空传回的照片，读每张照片的资料。</p></div>
+            <span class="route__badge">已读</span>
+          </li>
+          <li class="route__item" data-journey-page="pages/pale-blue-dot.html">
+            <span class="route__year">1990</span>
+            <div><h3><a href="pages/pale-blue-dot.html">最后的回望</a></h3><p>60 亿千米外，地球不到一个像素。在原图里亲手把它找出来。</p></div>
+            <span class="route__badge">已读</span>
+          </li>
+          <li class="route__item" data-journey-page="signals.html">
+            <span class="route__year">5 小时 33 分</span>
+            <div><h3><a href="signals.html">深空通信</a></h3><p>把距离换成光要飞的时间，再看地面天线怎样接力、仪器怎样测出星际边界。</p></div>
+            <span class="route__badge">已读</span>
+          </li>
+          <li class="route__item" data-journey-page="letter.html">
+            <span class="route__year">终章</span>
+            <div><h3><a href="letter.html">写下回信</a></h3><p>选一艘探测器和一段航程，生成一张只留在本机、可以保存成图片的明信片。</p></div>
+            <span class="route__badge">已读</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>深空来信 · 《网页与网站开发基础》期末大作业 · B 方向「科技与未来」</p>
+      <p>作者：【姓名待填】 · 学号：【学号待填】 · 专业班级：【专业班级待填】</p>
+      <p>照片与三维模型来自 NASA/JPL，逐项出处见 <a href="about.html#credits">关于本站</a>。</p>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/home.js" defer></script>
+  <script src="js/flight.bundle.js" defer></script>
+</body>
+</html>

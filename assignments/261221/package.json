@@ -1,0 +1,27 @@
+{
+  "name": "deep-space-letters",
+  "version": "1.0.0",
+  "private": true,
+  "description": "《深空来信》旅行者号专题网站：静态页面加一个离线三维飞掠脚本",
+  "type": "module",
+  "scripts": {
+    "models": "node tools/prepare-models.mjs",
+    "build": "esbuild src/main.js --bundle --platform=browser --format=iife --loader:.glb=binary --target=es2020 --define:__FLIGHT_DEBUG__=false --outfile=js/flight.bundle.js",
+    "build:debug": "esbuild src/main.js --bundle --platform=browser --format=iife --loader:.glb=binary --target=es2020 --define:__FLIGHT_DEBUG__=true --outfile=.work/debug/flight.bundle.js",
+    "cover": "node tools/export-cover.mjs",
+    "icons": "node tools/export-icons.mjs",
+    "test": "node --test tests/"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "draco3dgltf": "1.5.9",
+    "esbuild": "0.28.2",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright-core": "1.66.0",
+    "sharp": "0.35.6",
+    "three": "0.187.0"
+  }
+}

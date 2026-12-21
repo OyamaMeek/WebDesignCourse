@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>写封回信 · 深空来信</title>
+  <meta name="theme-color" content="#010102">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html"><img class="brand__mark" src="images/brand-mark.svg" alt="" width="32" height="32"><span class="brand__name">深空来信</span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="flybys.html">飞掠年表</a></li>
+          <li><a href="gallery.html">影像档案</a></li>
+          <li><a href="signals.html">深空信号</a></li>
+          <li><a href="letter.html" aria-current="page">写封回信</a></li>
+          <li><a href="about.html">关于本站</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <ol>
+        <li><a href="index.html">首页</a></li>
+        <li><span aria-current="page">写封回信</span></li>
+      </ol>
+    </nav>
+
+    <header class="page-head">
+      <p class="eyebrow">读完故事以后</p>
+      <h1>给旅行者号写一封回信</h1>
+      <p>先选一艘探测器，再挑一段它亲历的航程。注意收信人要对得上：天王星和海王星只有 2 号去过，两张回望地球的照片都是 1 号拍的。</p>
+    </header>
+
+    <div class="split">
+      <form class="form panel" id="letter-form" aria-describedby="letter-privacy">
+        <p class="callout small" id="letter-privacy">明信片完全在你的浏览器里生成，内容不会上传或发送到任何地方，网页也不记住你写的字。邮箱只用于本页检查格式，不会出现在明信片上，也不会被保存。只有你点“下载高清明信片”时，浏览器才把图片保存到你自己的设备上。</p>
+
+        <div class="field">
+          <label for="sender">署名</label>
+          <input type="text" id="sender" name="sender" required minlength="1" maxlength="20" pattern=".*\S.*" title="署名为 1 至 20 个字符，不能全部是空白" autocomplete="off" aria-describedby="sender-hint">
+          <p class="field__hint" id="sender-hint">1 至 20 个字符，不能全部是空白，首尾空格不计。</p>
+        </div>
+
+        <div class="field">
+          <label for="email">邮箱</label>
+          <input type="email" id="email" name="email" placeholder="oyamameek@gmail.com"  required maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="请填写完整的邮箱地址，格式为“用户名@域名”，域名中带点号" autocomplete="off" aria-describedby="email-hint">
+          <p class="field__hint" id="email-hint">格式为“用户名@域名”，域名中带点号，只在本页检查格式。</p>
+        </div>
+
+        <div class="field">
+<!--          自动获取当前时间-->
+          <label for="letter-date">写信日期</label>
+          <input type="date" id="letter-date" name="letterDate" required>
+        </div>
+
+        <fieldset id="probe-field">
+          <legend>收信的探测器</legend>
+          <label class="option" for="probe-v1"><input type="radio" id="probe-v1" name="probe" value="v1" required> 旅行者 1 号</label>
+          <label class="option" for="probe-v2"><input type="radio" id="probe-v2" name="probe" value="v2"> 旅行者 2 号</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="topic">任务片段</label>
+          <select id="topic" name="topic" required>
+            <option value="">请选择一段航程</option>
+            <option value="earth-moon">1977 · 地月合影</option>
+            <option value="jupiter">1979 · 飞越木星</option>
+            <option value="saturn">1980—1981 · 飞越土星</option>
+            <option value="uranus">1986 · 飞越天王星</option>
+            <option value="neptune">1989 · 飞越海王星</option>
+            <option value="pale-blue-dot">1990 · 暗淡蓝点</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="stamp-color">邮戳颜色</label>
+          <input type="color" id="stamp-color" name="stampColor" value="#828fff">
+        </div>
+
+        <div class="field">
+          <label for="message">正文</label>
+          <textarea id="message" name="message" required minlength="15" maxlength="300" aria-describedby="message-hint message-count"></textarea>
+          <p class="field__hint" id="message-hint">15 至 300 个字符，首尾空白不计。</p>
+          <p class="counter" id="message-count" aria-live="polite">0 / 300</p>
+        </div>
+
+        <div class="field">
+          <label class="option" for="local-only"><input type="checkbox" id="local-only" name="localOnly" required> 我确认这张明信片仅在本地预览，不会上传或发送</label>
+        </div>
+
+        <p class="form-msg form-msg--error" id="letter-msg" role="alert" hidden></p>
+
+        <div class="btn-row">
+          <button class="btn btn--primary" type="submit">生成本地明信片</button>
+          <button class="btn" type="reset">重置</button>
+        </div>
+      </form>
+
+      <section aria-labelledby="preview-title">
+        <h2 id="preview-title">明信片预览</h2>
+        <p class="muted" id="preview-empty">填写左侧表单并生成后，明信片会显示在这里。</p>
+        <article class="postcard" id="postcard" hidden>
+          <canvas class="postcard__art" id="postcard-art" width="1392" height="600" role="img" aria-label="明信片画面：按所选探测器和航程绘制的示意图，探测器航迹 1 号为实线、2 号为虚线"></canvas>
+          <div class="postcard__stamp" id="postcard-stamp">深空来信<br>本地邮戳</div>
+          <p class="postcard__to">收信人：<strong id="postcard-to"></strong><br>航程：<span id="postcard-topic"></span></p>
+          <p class="postcard__body" id="postcard-body"></p>
+          <p class="postcard__sign">—— <span id="postcard-sender"></span><br><time id="postcard-date"></time></p>
+        </article>
+        <p class="form-msg form-msg--success" id="preview-msg" role="status" hidden>明信片已在本页生成，没有发送到任何地方。</p>
+        <div class="postcard-actions" id="postcard-actions" hidden>
+          <button class="btn btn--primary" type="button" id="postcard-download">下载高清明信片（PNG）</button>
+          <p class="small muted" id="postcard-download-msg" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>深空来信 · 《网页与网站开发基础》期末大作业 · B 方向「科技与未来」</p>
+      <p>作者：【姓名待填】 · 学号：【学号待填】 · 专业班级：【专业班级待填】</p>
+      <p>照片与三维模型来自 NASA/JPL，逐项出处见 <a href="about.html#credits">关于本站</a>。</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/sound.js" defer></script>
+  <script src="js/postcard.js" defer></script>
+  <script src="js/letter.js" defer></script>
+</body>
+</html>
