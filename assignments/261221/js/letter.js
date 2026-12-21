@@ -95,6 +95,8 @@ function showPostcard(form) {
   document.getElementById("postcard-topic").textContent = TOPICS[topic].label;
   document.getElementById("postcard-body").textContent = form.elements.message.value.trim();
   document.getElementById("postcard-sender").textContent = form.elements.sender.value.trim();
+  document.getElementById("postcard-sender").textContent = form.elements.sender.value.trim();
+  document.getElementById("postcard-email").textContent = form.elements.email.value.trim();
   date.dateTime = form.elements.letterDate.value;
   date.textContent = form.elements.letterDate.value;
   document.getElementById("postcard-stamp").style.color = form.elements.stampColor.value;
