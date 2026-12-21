@@ -7,7 +7,7 @@ const TOPICS = {
   neptune: { label: "1989 · 飞越海王星", probes: ["v2"] },
   "pale-blue-dot": { label: "1990 · 暗淡蓝点", probes: ["v1"] },
 };
-const MESSAGE_MIN = 15;
+const MESSAGE_MIN = 1;
 const MESSAGE_MAX = 300;
 const SENDER_MAX = 20;
 
@@ -94,7 +94,6 @@ function showPostcard(form) {
   document.getElementById("postcard-to").textContent = PROBES[probe].name;
   document.getElementById("postcard-topic").textContent = TOPICS[topic].label;
   document.getElementById("postcard-body").textContent = form.elements.message.value.trim();
-  document.getElementById("postcard-sender").textContent = form.elements.sender.value.trim();
   document.getElementById("postcard-sender").textContent = form.elements.sender.value.trim();
   document.getElementById("postcard-email").textContent = form.elements.email.value.trim();
   date.dateTime = form.elements.letterDate.value;

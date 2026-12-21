@@ -267,7 +267,16 @@ test("明信片：每组探测器与航程画面不同，用户点击后在本�
     assert.equal(bytes.readUInt32BE(20), 1500);
     assert.match(await page.textContent("#postcard-download-msg"), /没有上传/);
     assert.ok(requests.every((url) => /^(file|data|blob):/.test(url)), `出现了网络请求：${requests}`);
-    assert.match(await page.textContent("#letter-privacy"), /不会上传/);
+    assert.match(await page.textContent('label[for="local-only"]'), /不会上传/);
+    const cardEmail = await page.evaluate(() => readPostcard().email);
+    assert.equal(cardEmail, "reader@example.com");
+    const emailDrawn = await page.evaluate(() => {
+      const card = readPostcard();
+      const withEmail = renderPostcardImage(card).toDataURL();
+      const withoutEmail = renderPostcardImage({ ...card, email: "" }).toDataURL();
+      return withEmail !== withoutEmail;
+    });
+    assert.equal(emailDrawn, true, "导出的明信片 Canvas 应绘制邮箱");
     assert.deepEqual(problems, []);
   } finally {
     await context.close();

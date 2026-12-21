@@ -152,20 +152,20 @@ test("回信：校验函数覆盖 12 种组合与长度边界", async () => {
     }
     return {
       combos,
-      len14: checkLetter("v2", "neptune", "a".repeat(14)),
-      len15: checkLetter("v2", "neptune", "a".repeat(15)),
+      len0: checkLetter("v2", "neptune", ""),
+      len1: checkLetter("v2", "neptune", "a"),
       len300: checkLetter("v2", "neptune", "a".repeat(300)),
       len301: checkLetter("v2", "neptune", "a".repeat(301)),
       spaces: checkLetter("v2", "neptune", " ".repeat(40)),
-      padded: checkLetter("v2", "neptune", `   ${"a".repeat(15)}   `),
+      padded: checkLetter("v2", "neptune", "   a   "),
       noProbe: checkLetter("", "neptune", "a".repeat(20)),
       noTopic: checkLetter("v1", "", "a".repeat(20)),
     };
   });
   assert.equal(results.combos.filter((r) => r === "").length, 8);
   assert.equal(results.combos.filter((r) => r !== "").length, 4);
-  assert.notEqual(results.len14, "");
-  assert.equal(results.len15, "");
+  assert.notEqual(results.len0, "");
+  assert.equal(results.len1, "");
   assert.equal(results.len300, "");
   assert.notEqual(results.len301, "");
   assert.notEqual(results.spaces, "");
@@ -199,8 +199,13 @@ test("回信：原生校验先拦截，业务校验随后判断组合与去空�
   }));
   assert.deepEqual(constraints.sender, [true, 1, 20, ".*\\S.*"]);
   assert.deepEqual(constraints.email, ["email", true, 254]);
-  assert.deepEqual(constraints.message, [true, 15, 300]);
+  assert.deepEqual(constraints.message, [true, 1, 300]);
   assert.ok(constraints.labels, "每个控件都由一个 label[for] 关联");
+  const expectedToday = await page.evaluate(() => {
+    const today = new Date();
+    return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  });
+  assert.equal(await page.inputValue("#letter-date"), expectedToday, "写信日期默认值为当天");
 
   await submit();
   assert.equal(await submitCount(), 0, "空表单被原生校验拦截");
@@ -226,8 +231,8 @@ test("回信：原生校验先拦截，业务校验随后判断组合与去空�
   await page.fill("#letter-date", "2026-12-16");
   await page.check("#probe-v1");
   await page.selectOption("#topic", "uranus");
-  await page.fill("#message", "a".repeat(14));
-  assert.equal((await validity("#message")).tooShort, true);
+  await page.fill("#message", "");
+  assert.equal((await validity("#message")).valueMissing, true);
   await submit();
   assert.equal(await focusedId(), "message");
   assert.equal(await submitCount(), 0);
@@ -253,11 +258,11 @@ test("回信：原生校验先拦截，业务校验随后判断组合与去空�
   await page.fill("#sender", "  测试读者  ");
 
   await page.check("#probe-v2");
-  await page.fill("#message", `  ${"a".repeat(13)}  `);
-  assert.equal((await validity("#message")).valid, true, "原始长度 17 通过原生校验");
+  await page.fill("#message", "     ");
+  assert.equal((await validity("#message")).valid, true, "5 个空格通过原生校验");
   await submit();
   assert.equal(await focusedId(), "message");
-  assert.match(await page.textContent("#letter-msg"), /至少 15 个字符.*13 个/);
+  assert.match(await page.textContent("#letter-msg"), /至少 1 个字符.*0 个/);
 
   await page.fill("#message", `  ${message}  `);
   await submit();
@@ -266,6 +271,7 @@ test("回信：原生校验先拦截，业务校验随后判断组合与去空�
   assert.equal(await page.textContent("#postcard-body"), message);
   assert.equal(await page.$$eval("#postcard-body b", (els) => els.length), 0);
   assert.equal(await page.textContent("#postcard-sender"), "测试读者");
+  assert.equal(await page.textContent("#postcard-email"), "reader@example.com");
   assert.equal(await page.textContent("#postcard-to"), "旅行者 2 号");
   for (const width of [1440, 375]) {
     await page.setViewportSize({ width, height: 900 });

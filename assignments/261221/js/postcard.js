@@ -214,6 +214,7 @@ function readPostcard() {
     route: document.getElementById("postcard-topic").textContent,
     body: document.getElementById("postcard-body").textContent,
     sender: document.getElementById("postcard-sender").textContent,
+    email: document.getElementById("postcard-email")?.textContent.trim() ?? "",
     date: document.getElementById("postcard-date").textContent,
     stamp: document.getElementById("postcard-stamp").style.color || "#828fff",
   };
@@ -273,18 +274,27 @@ function renderPostcardImage(card) {
   ctx.fillStyle = "#f7f8f8";
   ctx.font = `46px ${serif}`;
   const lines = wrapText(ctx, card.body, textWidth);
-  let y = pad + 330;
-  for (const line of lines.slice(0, 14)) {
+  let y = pad + 300;
+  for (const line of lines.slice(0, 13)) {
     ctx.fillText(line, x, y);
-    y += 74;
+    y += 68;
   }
 
   ctx.textAlign = "right";
-  ctx.font = `40px ${serif}`;
-  ctx.fillText(`—— ${card.sender}`, W - pad, H - pad - 60);
-  ctx.fillStyle = "#8a8f98";
-  ctx.font = `28px ${sans}`;
-  ctx.fillText(card.date, W - pad, H - pad);
+  if (card.email) {
+    ctx.font = `40px ${serif}`;
+    ctx.fillText(`—— ${card.sender}`, W - pad, H - pad - 102);
+    ctx.fillStyle = "#8a8f98";
+    ctx.font = `28px ${sans}`;
+    ctx.fillText(card.email, W - pad, H - pad - 48);
+    ctx.fillText(card.date, W - pad, H - pad);
+  } else {
+    ctx.font = `40px ${serif}`;
+    ctx.fillText(`—— ${card.sender}`, W - pad, H - pad - 60);
+    ctx.fillStyle = "#8a8f98";
+    ctx.font = `28px ${sans}`;
+    ctx.fillText(card.date, W - pad, H - pad);
+  }
 
   ctx.textAlign = "left";
   ctx.fillStyle = "rgba(247,248,248,0.6)";
