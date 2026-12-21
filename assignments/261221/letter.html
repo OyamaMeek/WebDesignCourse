@@ -44,7 +44,7 @@
 
     <div class="split">
       <form class="form panel" id="letter-form" aria-describedby="letter-privacy">
-        <p class="callout small" id="letter-privacy">明信片完全在你的浏览器里生成，内容不会上传或发送到任何地方，网页也不记住你写的字。邮箱只用于本页检查格式，不会出现在明信片上，也不会被保存。只有你点“下载高清明信片”时，浏览器才把图片保存到你自己的设备上。</p>
+<!--        <p class="callout small" id="letter-privacy">明信片完全在你的浏览器里生成，内容不会上传或发送到任何地方，网页也不记住你写的字。邮箱只用于本页检查格式，不会出现在明信片上，也不会被保存。只有你点“下载高清明信片”时，浏览器才把图片保存到你自己的设备上。</p>-->
 
         <div class="field">
           <label for="sender">署名</label>
@@ -90,8 +90,8 @@
 
         <div class="field">
           <label for="message">正文</label>
-          <textarea id="message" name="message" required minlength="15" maxlength="300" aria-describedby="message-hint message-count"></textarea>
-          <p class="field__hint" id="message-hint">15 至 300 个字符，首尾空白不计。</p>
+          <textarea id="message" name="message" required minlength="1" maxlength="300" aria-describedby="message-hint message-count"></textarea>
+          <p class="field__hint" id="message-hint">1 至 300 个字符，首尾空白不计。</p>
           <p class="counter" id="message-count" aria-live="polite">0 / 300</p>
         </div>
 
@@ -122,7 +122,7 @@
             <time id="postcard-date"></time>
           </p>
         </article>
-        <p class="form-msg form-msg--success" id="preview-msg" role="status" hidden>明信片已在本页生成，没有发送到任何地方。</p>
+        <p class="form-msg form-msg--success" id="preview-msg" role="status" hidden>明信片已在本页生成，暂时还没有发送到任何地方。</p>
         <div class="postcard-actions" id="postcard-actions" hidden>
           <button class="btn btn--primary" type="button" id="postcard-download">下载高清明信片（PNG）</button>
           <p class="small muted" id="postcard-download-msg" aria-live="polite"></p>
