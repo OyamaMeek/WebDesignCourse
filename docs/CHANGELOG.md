@@ -81,3 +81,21 @@
 - **推送记录**：2026-12-14 20:36 经用户确认，将 `4ae3f4f` 和 `df8ac8e docs: record registration assignment commit` 普通推送到 `origin/main`，核对本地与远端跟踪分支均为 `df8ac8e`。
 
 ---
+
+## [2026-12-22 23:19] 深空来信作者铭牌
+
+- **需求/问题描述**：
+  > 在「作者与分工」中加入航天任务人员铭牌和 OyamaMeek 的 GitHub 主页。
+
+- **实际实现的功能与改动**：
+  - 将姓名、职责、学号和专业班级放在分工表上方，使用本地 GitHub 头像、蓝金双色环和网格背景，窄屏时链接单独占一行。
+  - 新增测试在修改前确认缺少铭牌。修改后 5 项 Chrome 测试通过，覆盖 14 页离线资源、页头、窄屏布局、关于本站结构与铭牌。铭牌在 320、375、768、1440 像素宽度下均无横向溢出。主页返回 HTTP 200，Node.js 语法检查通过。未截图。
+
+- **涉及文件**：
+  - `assignments/261221/about.html`、`assignments/261221/css/style.css`、`assignments/261221/images/oyamameek.jpg`
+  - `assignments/261221/tests/site.test.mjs`
+  - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
+
+- **Git 提交**：待提交
+
+---

@@ -302,6 +302,30 @@ test("回信：原生校验先拦截，业务校验随后判断组合与去空�
   await context.close();
 });
 
+test("关于本站：任务人员铭牌离线显示，GitHub 链接指向作者主页", async (t) => {
+  const { page, context, problems } = await openPage("about.html");
+  t.after(() => context.close());
+  const badge = page.locator("#team .operator");
+  assert.equal(await badge.count(), 1, "作者与分工缺少任务人员铭牌");
+  const text = await badge.innerText();
+  for (const value of ["任务负责人", "应明远", "269050342", "26905103", "@OyamaMeek"]) {
+    assert.ok(text.includes(value), `铭牌缺少 ${value}`);
+  }
+  assert.ok(await badge.locator("img").evaluate((img) => img.complete && img.naturalWidth > 0));
+  const link = badge.getByRole("link", { name: /GitHub/ });
+  assert.equal(await link.getAttribute("href"), "https://github.com/OyamaMeek");
+  assert.equal(await link.getAttribute("target"), "_blank");
+  assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+  for (const width of [320, 375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.ok(await badge.evaluate((el) => el.scrollWidth <= el.clientWidth), `铭牌溢出 ${width}px`);
+    const card = await badge.boundingBox();
+    const table = await page.locator("#team table").boundingBox();
+    assert.ok(card.y + card.height <= table.y);
+  }
+  assert.deepEqual(problems, []);
+});
+
 test("关于本站：语义结构、两张回望照片、站内外链接、嵌套站点地图与表格", async () => {
   const { page, context, problems } = await openPage("about.html");
   await page.waitForLoadState("load");
