@@ -126,15 +126,16 @@ test("影像档案：照片网格与资料表同步切换", async () => {
 test("深空信号：四种组合的光行时", async () => {
   const { page, context, problems } = await openPage("signals.html");
   const cases = [
-    ["#scene-1977", "#trip-one", "约 39 秒"],
-    ["#scene-1977", "#trip-round", "约 1 分 18 秒"],
-    ["#scene-1990", "#trip-one", "约 5 小时 33 分 20 秒"],
-    ["#scene-1990", "#trip-round", "约 11 小时 6 分 40 秒"],
+    ["#scene-1977", "#trip-one", "约 39 秒", "1977 年的这束信号，出发后多久能抵达地球？"],
+    ["#scene-1977", "#trip-round", "约 1 分 18 秒", "1977 年的这束信号，出发后多久能抵达地球？"],
+    ["#scene-1990", "#trip-one", "约 5 小时 33 分 20 秒", "1990 年的这束信号，出发后多久能抵达地球？"],
+    ["#scene-1990", "#trip-round", "约 11 小时 6 分 40 秒", "1990 年的这束信号，出发后多久能抵达地球？"],
   ];
-  for (const [scene, trip, expected] of cases) {
+  for (const [scene, trip, expected, expectedTitle] of cases) {
     await page.check(scene);
     await page.check(trip);
     assert.equal(await page.textContent("#delay-result"), expected);
+    assert.equal(await page.textContent("main h1"), expectedTitle);
   }
   assert.deepEqual(problems, []);
   await context.close();
@@ -181,8 +182,8 @@ test("回信：原生校验先拦截，业务校验随后判断组合与去空�
   const submit = () => page.click('#letter-form button[type="submit"]');
   const focusedId = () => page.evaluate(() => document.activeElement.id);
   const validity = (selector) => page.$eval(selector, (el) => {
-    const { valueMissing, patternMismatch, tooShort, typeMismatch, valid } = el.validity;
-    return { valueMissing, patternMismatch, tooShort, typeMismatch, valid };
+    const { valueMissing, tooShort, typeMismatch, valid } = el.validity;
+    return { valueMissing, tooShort, typeMismatch, valid };
   });
   await page.evaluate(() => {
     window.submitCount = 0;
@@ -192,20 +193,15 @@ test("回信：原生校验先拦截，业务校验随后判断组合与去空�
 
   assert.equal(await page.$eval("#letter-form", (form) => form.noValidate), false);
   const constraints = await page.$eval("#letter-form", (form) => ({
-    sender: [form.sender.required, form.sender.minLength, form.sender.maxLength, form.sender.pattern],
-    email: [form.email.type, form.email.required, form.email.maxLength],
+    sender: [form.sender.required, form.sender.maxLength],
+    email: [form.email.type, form.email.required],
     message: [form.message.required, form.message.minLength, form.message.maxLength],
     labels: [...form.querySelectorAll("input, select, textarea")].every((el) => el.labels.length === 1 && el.labels[0].htmlFor === el.id),
   }));
-  assert.deepEqual(constraints.sender, [true, 1, 20, ".*\\S.*"]);
-  assert.deepEqual(constraints.email, ["email", true, 254]);
+  assert.deepEqual(constraints.sender, [true, 20]);
+  assert.deepEqual(constraints.email, ["email", true]);
   assert.deepEqual(constraints.message, [true, 1, 300]);
   assert.ok(constraints.labels, "每个控件都由一个 label[for] 关联");
-  const expectedToday = await page.evaluate(() => {
-    const today = new Date();
-    return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
-  });
-  assert.equal(await page.inputValue("#letter-date"), expectedToday, "写信日期默认值为当天");
 
   await submit();
   assert.equal(await submitCount(), 0, "空表单被原生校验拦截");
@@ -214,47 +210,48 @@ test("回信：原生校验先拦截，业务校验随后判断组合与去空�
   assert.ok(await page.isHidden("#letter-msg"));
 
   await page.fill("#sender", "     ");
-  assert.equal((await validity("#sender")).patternMismatch, true, "署名全为空白");
-  await submit();
-  assert.equal(await focusedId(), "sender");
-
-  await page.fill("#sender", "  测试读者  ");
-  await page.fill("#email", "reader@example");
-  assert.equal((await validity("#email")).patternMismatch, true, "邮箱缺少域名后缀");
-  await submit();
-  assert.equal(await focusedId(), "email");
   await page.fill("#email", "reader example.com");
   assert.equal((await validity("#email")).typeMismatch, true);
-  await page.fill("#email", "reader@example.com");
-  assert.equal((await validity("#email")).valid, true);
-
-  await page.fill("#letter-date", "2026-12-16");
+  await page.fill("#email", "reader@example");
   await page.check("#probe-v1");
   await page.selectOption("#topic", "uranus");
+  await page.fill("#message", "你好");
+  await page.check("#local-only");
+  await submit();
+  assert.equal(await submitCount(), 1, "署名全为空白由 JS 去空白检查拦截");
+  assert.equal(await focusedId(), "sender");
+  assert.match(await page.textContent("#letter-msg"), /请填写署名/);
+
+  await page.fill("#sender", "  测试读者  ");
+  await submit();
+  assert.equal(await focusedId(), "email", "缺少点号的邮箱由 JS 拦截");
+  assert.match(await page.textContent("#letter-msg"), /请填写完整的邮箱地址/);
+
+  await page.fill("#email", "reader@example.com");
+  assert.equal((await validity("#email")).valid, true);
   await page.fill("#message", "");
   assert.equal((await validity("#message")).valueMissing, true);
   await submit();
   assert.equal(await focusedId(), "message");
-  assert.equal(await submitCount(), 0);
+  assert.equal(await submitCount(), 2, "空正文被原生校验拦截，不触发 submit");
 
   const message = "<b>你好</b>，旅行者 2 号，天王星的暗环很好看。";
   await page.fill("#message", `  ${message}  `);
+  await page.uncheck("#local-only");
   await submit();
   assert.equal(await focusedId(), "local-only");
-  assert.equal(await submitCount(), 0);
+  assert.equal(await submitCount(), 2);
 
   await page.check("#local-only");
   await submit();
-  assert.equal(await submitCount(), 1, "原生校验通过后进入业务校验");
+  assert.equal(await submitCount(), 3, "原生校验通过后进入业务校验");
   assert.equal(await focusedId(), "probe-v1");
-  assert.equal(await page.getAttribute("#probe-v1", "aria-invalid"), "true");
   assert.match(await page.textContent("#letter-msg"), /旅行者 1 号没有飞过/);
 
   await page.fill("#sender", "");
+  assert.ok(await page.isHidden("#letter-msg"), "修改输入时自动撤下旧的业务提示");
   await submit();
   assert.equal(await focusedId(), "sender");
-  assert.ok(await page.isHidden("#letter-msg"), "原生校验拦截时撤下旧的业务提示");
-  assert.equal(await page.$$eval("#letter-form .field__error", (els) => els.length), 0);
   await page.fill("#sender", "  测试读者  ");
 
   await page.check("#probe-v2");
@@ -278,17 +275,17 @@ test("回信：原生校验先拦截，业务校验随后判断组合与去空�
     const layout = await page.evaluate(() => {
       const card = document.getElementById("postcard");
       const stamp = document.getElementById("postcard-stamp");
-      const art = document.getElementById("postcard-art").getBoundingClientRect();
+      const cardBox = card.getBoundingClientRect();
       const box = stamp.getBoundingClientRect();
       return {
         card: getComputedStyle(card).position,
         stamp: getComputedStyle(stamp).position,
         split: getComputedStyle(document.querySelector(".split")).display,
         columns: getComputedStyle(document.querySelector(".split")).gridTemplateColumns.split(" ").length,
-        onArt: box.top >= art.top && box.bottom <= art.bottom && box.right <= art.right,
+        insideCard: box.top >= cardBox.top && box.bottom <= cardBox.bottom && box.right <= cardBox.right,
       };
     });
-    assert.deepEqual(layout, { card: "relative", stamp: "absolute", split: "grid", columns: width === 1440 ? 2 : 1, onArt: true }, `宽度 ${width}`);
+    assert.deepEqual(layout, { card: "relative", stamp: "absolute", split: "grid", columns: width === 1440 ? 2 : 1, insideCard: true }, `宽度 ${width}`);
   }
 
   await page.type("#message", "！");
@@ -300,8 +297,7 @@ test("回信：原生校验先拦截，业务校验随后判断组合与去空�
   await page.click('#letter-form button[type="reset"]');
   assert.ok(await page.isHidden("#postcard"));
   assert.equal(await page.inputValue("#message"), "");
-  await page.waitForFunction(() => document.getElementById("message-count").textContent === "0 / 300");
-  assert.equal(await page.$$eval("#letter-form .field__error", (els) => els.length), 0);
+  assert.ok(await page.isHidden("#letter-msg"));
   assert.deepEqual(problems, []);
   await context.close();
 });
@@ -359,7 +355,7 @@ test("关于本站：语义结构、两张回望照片、站内外链接、嵌�
   assert.ok(info.hrefs.some((h) => /^https:\/\/voyager\.jpl\.nasa\.gov\//.test(h)), "选题立意缺少 JPL 链接");
   assert.ok(info.external.includes("voyager.jpl.nasa.gov"));
   assert.ok(info.sitemapDepth >= 8, "站点地图应为三层嵌套列表");
-  assert.ok(info.tables.length >= 3);
+  assert.equal(info.tables.length, 2);
   for (const t of info.tables) assert.deepEqual(t, { parts: true, scopes: true });
 
   for (const width of [1440, 375]) {

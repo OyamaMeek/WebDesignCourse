@@ -215,6 +215,7 @@ test("跨页状态：首页选的回望年份带到深空信号，航线图的�
     const signals = await openPage("signals.html", { context });
     assert.ok(await signals.page.isChecked("#scene-1977"));
     assert.match(await signals.page.textContent("#delay-result"), /39 秒/);
+    assert.equal(await signals.page.textContent("main h1"), "1977 年的这束信号，出发后多久能抵达地球？");
 
     const flybys = await openPage("flybys.html", { context });
     await flybys.page.waitForSelector("#atlas:not([hidden])");
@@ -229,54 +230,24 @@ test("跨页状态：首页选的回望年份带到深空信号，航线图的�
   }
 });
 
-test("明信片：每组探测器与航程画面不同，用户点击后在本机导出 PNG", async () => {
+test("明信片：参数带入后在本地生成预览，不发起任何网络请求", async () => {
   const { page, context, problems } = await openPage("letter.html", { query: "?probe=v2&topic=neptune" });
   try {
     const requests = [];
     page.on("request", (r) => requests.push(r.url()));
     await page.fill("#sender", "测试读者");
     await page.fill("#email", "reader@example.com");
-    await page.fill("#letter-date", "2026-12-16");
     await page.fill("#message", "你好，旅行者 2 号，海王星的亮云真好看。");
     await page.check("#local-only");
     await page.click('#letter-form button[type="submit"]');
-    assert.ok(await page.isVisible("#postcard-art"));
-    const neptune = await page.$eval("#postcard-art", (c) => c.toDataURL());
-
-    const others = await page.evaluate(() => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 300;
-      canvas.height = 200;
-      const ctx = canvas.getContext("2d");
-      const shots = [];
-      for (const [probe, topic] of [["v1", "jupiter"], ["v2", "jupiter"], ["v1", "pale-blue-dot"], ["v1", "earth-moon"], ["v2", "uranus"], ["v1", "saturn"]]) {
-        drawPostcardArt(ctx, 300, 200, probe, topic);
-        shots.push(canvas.toDataURL());
-      }
-      return shots;
-    });
-    assert.equal(new Set([neptune, ...others]).size, 7, "七组画面各不相同");
-
-    const [download] = await Promise.all([page.waitForEvent("download"), page.click("#postcard-download")]);
-    assert.equal(download.suggestedFilename(), "深空来信-v2-neptune.png");
-    const file = await download.path();
-    const { readFile } = await import("node:fs/promises");
-    const bytes = await readFile(file);
-    assert.equal(bytes.subarray(1, 4).toString(), "PNG");
-    assert.equal(bytes.readUInt32BE(16), 2400);
-    assert.equal(bytes.readUInt32BE(20), 1500);
-    assert.match(await page.textContent("#postcard-download-msg"), /没有上传/);
+    assert.ok(await page.isVisible("#postcard"));
+    assert.equal(await page.textContent("#postcard-to"), "旅行者 2 号");
+    assert.equal(await page.textContent("#postcard-topic"), "1989 · 飞越海王星");
+    assert.equal(await page.textContent("#postcard-sender"), "测试读者");
+    assert.equal(await page.textContent("#postcard-email"), "reader@example.com");
+    assert.match(await page.textContent("#preview-msg"), /仅在本地预览/);
     assert.ok(requests.every((url) => /^(file|data|blob):/.test(url)), `出现了网络请求：${requests}`);
     assert.match(await page.textContent('label[for="local-only"]'), /不会上传/);
-    const cardEmail = await page.evaluate(() => readPostcard().email);
-    assert.equal(cardEmail, "reader@example.com");
-    const emailDrawn = await page.evaluate(() => {
-      const card = readPostcard();
-      const withEmail = renderPostcardImage(card).toDataURL();
-      const withoutEmail = renderPostcardImage({ ...card, email: "" }).toDataURL();
-      return withEmail !== withoutEmail;
-    });
-    assert.equal(emailDrawn, true, "导出的明信片 Canvas 应绘制邮箱");
     assert.deepEqual(problems, []);
   } finally {
     await context.close();
@@ -408,6 +379,7 @@ test("找不到页面：辅助页提供回到首页和故事起点的入口", as
   try {
     assert.match(await page.textContent("h1"), /没有到达/);
     assert.equal(await page.getAttribute(".lost__links a.btn--primary", "href"), "index.html");
+    assert.match(await page.textContent(".site-footer"), /作者：应明远 · 学号：269050342 · 专业班级：26905103/);
     assert.deepEqual(problems, []);
   } finally {
     await context.close();

@@ -325,6 +325,7 @@ img {
 
 .split {
   display: grid;
+  /* 扣除列间距后，表单和预览按 1.1 比 0.9 分配剩余宽度。 */
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: var(--space-xxl);
   align-items: start;
@@ -496,6 +497,7 @@ img {
   font: 500 14px/1.2 var(--font-sans);
   text-decoration: none;
   cursor: pointer;
+  /* :hover 指定悬停时的颜色，过渡写在基础样式里，鼠标移入和移出时都能平滑变色。 */
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 
@@ -1721,6 +1723,7 @@ html.motion-reduce .flight__progress,
 }
 
 .postcard__stamp {
+  /* top 和 right 以设置了 position: relative 的明信片为参照。 */
   position: absolute;
   top: var(--space-lg);
   right: var(--space-lg);
@@ -1730,20 +1733,24 @@ html.motion-reduce .flight__progress,
   height: 88px;
   border: 3px double currentColor;
   border-radius: 50%;
+  color: var(--primary-hover);
   font-size: 12px;
   line-height: 1.3;
   text-align: center;
+  /* 等宽高配合 50% 圆角形成圆形，负角度让邮戳逆时针倾斜。 */
   transform: rotate(-12deg);
 }
 
 .postcard__to {
   margin-bottom: var(--space-md);
+  /* 绝对定位的邮戳不占普通文档流的空间，给文字留出右侧空白以免重叠。 */
   padding-right: 110px;
   color: var(--ink-subtle);
   font-size: 13px;
 }
 
 .postcard__body {
+  /* 保留用户输入的换行和空格，行宽不足时仍可自动换行。 */
   white-space: pre-wrap;
   font-size: 17px;
 }
@@ -1824,6 +1831,7 @@ html.motion-reduce .flight__progress,
 
 .about-photos {
   display: grid;
+  /* 两列等宽，下面的媒体查询在宽度不超过 640px 时切换为单列。 */
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: var(--space-md);
@@ -1851,6 +1859,7 @@ html.motion-reduce .flight__progress,
   border-left: 1px solid var(--hairline);
 }
 
+/* .sitemap ul 是后代选择器，匹配各层列表。这里用 > 只去掉最外层列表的缩进和竖线。 */
 .sitemap > ul {
   padding-left: 0;
   border-left: 0;
@@ -4137,7 +4146,7 @@ html.has-viewer {
   }
 
   .postcard__to {
-    padding-right: 0;
+    padding-right: 80px;
   }
 }
 

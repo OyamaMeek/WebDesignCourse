@@ -1,8 +1,8 @@
 // 交互 04：选择距离情景与单程/往返，计算信号传播时间
 const LIGHT_SPEED_KM_S = 300000;
 const SCENES = {
-  1977: { distanceKm: 11660000, label: "1977 年 9 月 18 日 · 地月合影" },
-  1990: { distanceKm: 6000000000, label: "1990 年 2 月 14 日 · 暗淡蓝点" },
+  1977: { distanceKm: 11660000, label: "1977 年 9 月 18 日 · 地月合影", title: "1977 年的这束信号，出发后多久能抵达地球？" },
+  1990: { distanceKm: 6000000000, label: "1990 年 2 月 14 日 · 暗淡蓝点", title: "1990 年的这束信号，出发后多久能抵达地球？" },
 };
 
 function formatDuration(totalSeconds) {
@@ -27,6 +27,7 @@ function updateDelay() {
   const numbers = new Intl.NumberFormat("zh-CN");
 
   document.getElementById("delay-result").value = formatDuration(totalSeconds);
+  document.getElementById("signals-title").textContent = scene.title;
   document.getElementById("delay-scene").textContent = `${scene.label} · ${trips === 1 ? "单程" : "往返"}`;
   document.getElementById("delay-formula").textContent =
     `${numbers.format(scene.distanceKm)} 千米 × ${trips} ÷ ${numbers.format(LIGHT_SPEED_KM_S)} 千米/秒 ≈ ${numbers.format(totalSeconds)} 秒`;

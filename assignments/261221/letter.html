@@ -39,31 +39,26 @@
     <header class="page-head">
       <p class="eyebrow">读完故事以后</p>
       <h1>给旅行者号写一封回信</h1>
-      <p>先选一艘探测器，再挑一段它亲历的航程。注意收信人要对得上：天王星和海王星只有 2 号去过，两张回望地球的照片都是 1 号拍的。</p>
+      <p>选一艘探测器和它亲历的一段航程，在本页生成一张本地明信片。天王星和海王星只有 2 号去过，两张回望地球的照片都是 1 号拍的。</p>
     </header>
 
+    <!-- .split 用 Grid 把表单和预览分成两列，屏幕宽度不超过 1024px 时改为上下排列。 -->
     <div class="split">
       <form class="form panel" id="letter-form">
-<!--        <p class="callout small" id="letter-privacy">明信片完全在你的浏览器里生成，内容不会上传或发送到任何地方，网页也不记住你写的字。邮箱只用于本页检查格式，不会出现在明信片上，也不会被保存。只有你点“下载高清明信片”时，浏览器才把图片保存到你自己的设备上。</p>-->
-
+        <!-- label 的 for 对应输入框的 id，点击“署名”也能让输入框获得焦点。 -->
         <div class="field">
           <label for="sender">署名</label>
-          <input type="text" id="sender" name="sender" required minlength="1" maxlength="20" pattern=".*\S.*" title="署名为 1 至 20 个字符，不能全部是空白" autocomplete="off" aria-describedby="sender-hint">
-          <p class="field__hint" id="sender-hint">1 至 20 个字符，不能全部是空白，首尾空格不计。</p>
+          <input type="text" id="sender" name="sender" required maxlength="20">
+          <p class="field__hint">1 至 20 个字符，不能全部为空白。</p>
         </div>
 
         <div class="field">
           <label for="email">邮箱</label>
-          <input type="email" id="email" name="email" placeholder="oyamameek@gmail.com" required maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="请填写完整的邮箱地址，格式为“用户名@域名”，域名中带点号" autocomplete="off" aria-describedby="email-hint">
-          <p class="field__hint" id="email-hint">格式为“用户名@域名”，域名中带点号，会显示在明信片落款中，不上传或保存。</p>
+          <input type="email" id="email" name="email" placeholder="oyamameek@gmail.com" required>
+          <p class="field__hint">填写包含 @ 和点号的完整邮箱，仅显示在本地明信片落款中。</p>
         </div>
 
-        <div class="field">
-<!--          自动获取当前时间-->
-          <label for="letter-date">写信日期</label>
-          <input type="date" id="letter-date" name="letterDate" required>
-        </div>
-
+        <!-- 两个单选框的 name 相同，只能选一个。提交时用 value 区分两艘探测器。 -->
         <fieldset id="probe-field">
           <legend>收信的探测器</legend>
           <label class="option" for="probe-v1"><input type="radio" id="probe-v1" name="probe" value="v1" required> 旅行者 1 号</label>
@@ -84,23 +79,18 @@
         </div>
 
         <div class="field">
-          <label for="stamp-color">邮戳颜色</label>
-          <input type="color" id="stamp-color" name="stampColor" value="#828fff">
-        </div>
-
-        <div class="field">
           <label for="message">正文</label>
-          <textarea id="message" name="message" required minlength="1" maxlength="300" aria-describedby="message-hint message-count"></textarea>
-          <p class="field__hint" id="message-hint">1 至 300 个字符，首尾空白不计。</p>
-          <p class="counter" id="message-count" aria-live="polite">0 / 300</p>
+          <textarea id="message" name="message" rows="4" required minlength="1" maxlength="300"></textarea>
+          <p class="field__hint">1 至 300 个字符，首尾空白不计。</p>
         </div>
 
         <div class="field">
-          <label class="option" for="local-only"><input type="checkbox" id="local-only" name="localOnly" required> 我确认这张明信片仅在本地预览，不会上传或发送</label>
+          <label class="option" for="local-only"><input type="checkbox" id="local-only" name="localOnly" required> 我确认这张明信片仅在本页预览，不会上传或发送</label>
         </div>
 
         <p class="form-msg form-msg--error" id="letter-msg" role="alert" hidden></p>
 
+        <!-- 浏览器先检查必填项和邮箱格式，通过后才触发 letter.js 监听的 submit 事件。 -->
         <div class="btn-row">
           <button class="btn btn--primary" type="submit">生成本地明信片</button>
           <button class="btn" type="reset">重置</button>
@@ -110,23 +100,18 @@
       <section aria-labelledby="preview-title">
         <h2 id="preview-title">明信片预览</h2>
         <p class="muted" id="preview-empty">填写左侧表单并生成后，明信片会显示在这里。</p>
+        <!-- 预览结构预先写好并用 hidden 隐藏，showPostcard() 填入文字后再显示。 -->
         <article class="postcard" id="postcard" hidden>
-          <canvas class="postcard__art" id="postcard-art" width="1392" height="600" role="img" aria-label="明信片画面：按所选探测器和航程绘制的示意图，探测器航迹 1 号为实线、2 号为虚线"></canvas>
+          <!-- .postcard 提供定位参照，邮戳用绝对定位放在右上角。 -->
           <div class="postcard__stamp" id="postcard-stamp">深空来信<br>本地邮戳</div>
           <p class="postcard__to">收信人：<strong id="postcard-to"></strong><br>航程：<span id="postcard-topic"></span></p>
           <p class="postcard__body" id="postcard-body"></p>
-<!--          <p class="postcard__sign">—— <span id="postcard-sender"></span><br><time id="postcard-date"></time></p>-->
           <p class="postcard__sign">
             —— <span id="postcard-sender"></span><br>
-            <span id="postcard-email"></span><br>
-            <time id="postcard-date"></time>
+            <span id="postcard-email"></span>
           </p>
         </article>
-        <p class="form-msg form-msg--success" id="preview-msg" role="status" hidden>明信片已在本页生成，暂时还没有发送到任何地方。</p>
-        <div class="postcard-actions" id="postcard-actions" hidden>
-          <button class="btn btn--primary" type="button" id="postcard-download">下载高清明信片（PNG）</button>
-          <p class="small muted" id="postcard-download-msg" aria-live="polite"></p>
-        </div>
+        <p class="form-msg form-msg--success" id="preview-msg" role="status" hidden>明信片已在本页生成，仅在本地预览，不会上传或发送。</p>
       </section>
     </div>
   </main>
@@ -139,10 +124,10 @@
     </div>
   </footer>
 
+  <!-- defer 让脚本在 HTML 解析完后按顺序执行，letter.js 可以读取前面定义的探测器数据。 -->
   <script src="js/data.js" defer></script>
   <script src="js/site.js" defer></script>
   <script src="js/sound.js" defer></script>
-  <script src="js/postcard.js" defer></script>
   <script src="js/letter.js" defer></script>
 </body>
 </html>
