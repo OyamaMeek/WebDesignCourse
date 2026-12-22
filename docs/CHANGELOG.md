@@ -96,6 +96,6 @@
   - `assignments/261221/tests/site.test.mjs`
   - `memory/agents.md`、`memory/plan.md`、`memory/progress.md`、`memory/verify.md`、`docs/CHANGELOG.md`
 
-- **Git 提交**：待提交
+- **Git 提交**：`5fcb88c feat: add mission operator badge to the about page`，已推送至 `origin/main`。
 
 ---
